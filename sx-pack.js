@@ -21,13 +21,13 @@ var X3=[['/remeras/musculosas','3 musculosas'],['/bermudas-baggy/baggy1','3 berm
 function $(s,c){return (c||document).querySelector(s);}
 function fm(n){return '$'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
 function css(){if($('#sx-pk2-css'))return;var s=document.createElement('style');s.id='sx-pk2-css';s.textContent=
-'.sx-pk2{padding:28px 0 6px;max-width:1240px;margin:0 auto}'+
+'.sx-pk2{padding:28px 0 6px;width:100%;max-width:1240px;min-width:0;box-sizing:border-box;margin:0 auto;align-self:center}'+
 '.sx-pk2-top{display:flex;align-items:center;justify-content:space-between;padding:0 16px;margin:0 0 14px}'+
 '.sx-pk2-h{font-size:20px;font-weight:700;margin:0}'+
 '.sx-pk2-nav{display:none;gap:6px}.sx-pk2-nav button{width:34px;height:34px;border:1px solid #e6e6e6;background:#fff;color:#111;font-size:18px;line-height:1;cursor:pointer}'+
-'.sx-pk2-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;padding:0 16px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.sx-pk2-row::-webkit-scrollbar{display:none}'+
+'.sx-pk2-row{display:flex;gap:12px;min-width:0;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;padding:0 16px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.sx-pk2-row::-webkit-scrollbar{display:none}'+
 '.sx-pk2-c{flex:0 0 68%;scroll-snap-align:start;display:flex;flex-direction:column;border:1px solid #e6e6e6;background:#fff;color:#111!important;text-decoration:none!important}'+
-'.sx-pk2-im{position:relative;aspect-ratio:3/4;background:#f3f2ef;overflow:hidden}.sx-pk2-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}'+
+'.sx-pk2-im{display:block;position:relative;aspect-ratio:3/4;background:#f3f2ef;overflow:hidden}.sx-pk2-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}'+
 '.sx-pk2-tag{position:absolute;top:10px;left:10px;z-index:2;background:#c8102e;color:#fff;font-size:10px;font-weight:600;letter-spacing:1.4px;line-height:10px;padding:4px 6px 4px 7px;border-radius:2px;text-transform:uppercase}'+
 '.sx-pk2-i{display:flex;flex-direction:column;flex:1;padding:12px}'+
 '.sx-pk2-k{font-size:10px;font-weight:600;letter-spacing:1.4px;color:#c8102e;text-transform:uppercase;margin-bottom:4px}'+

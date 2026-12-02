@@ -19,7 +19,7 @@ var PK=[
  inc:['2 camisas cuello mao de lino importado','Elegís color (blanco o negro) y talle de cada camisa','Calce regular, manga corta y botones al tono'],tz:[T_CAM]},
 {k:'Pack x2',t:'Bermudas Rústicas',d:'2 bermudas rústicas de calce baggy.',h:'/productos/pack-x2-bermudas-rusticas-baggy-13uvj/',i:CDN+'pack-x2-bermudas-rusticas-portada-24be35b1c529e85d4917962486570454-640-0.webp',p:65900,sep:82000,fs:1,u:'Bermuda',
  inc:['2 bermudas rústicas de calce baggy','Elegís color (negro, gris o rosa) y talle de cada bermuda','Cintura elastizada y largo debajo de la rodilla'],tz:[T_RUS]},
-{k:'Pack x3',t:'Musculosas',d:'3 musculosas slim fit, del color y talle que quieras.',h:'/remeras/musculosas/',i:GH+'pack-x3-musculosas.jpg',x3:1},
+{k:'Pack x3',t:'Musculosas',d:'3 musculosas slim fit, del color y talle que quieras.',h:'/remeras/musculosas/',i:'https://cdn.jsdelivr.net/gh/sunsind2030/suns-media@91de03e00afa1379d5e13e09e611c5b9f325a179/pack-x3-musculosas-portada.jpg',x3:1},
 {k:'Pack x2',t:'Remeras Over Basic',d:'2 remeras oversize lisas.',h:'/productos/pack-x2-remeras-over-basic-vmy44/',i:CDN+'pack-x2-remeras-basic-fda2bf276fc7ae96c917962422096439-640-0.webp',p:59900,sep:0,fs:0,off:1,u:'Remera',
  inc:['2 remeras oversize lisas','Elegís color (blanco o negro) y talle de cada remera'],tz:[]}
 ];

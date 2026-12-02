@@ -38,7 +38,7 @@ function fm(n){return '$'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))
 function pk(h){var r=null;h=h.replace(/\/?$/,'/');PK.forEach(function(o){if(o.h===h)r=o;});return r;}
 function css(){if($('#sx-pk2-css'))return;var s=document.createElement('style');s.id='sx-pk2-css';s.textContent=
 /* Home */
-'.sx-pk2{width:100%;min-width:0;box-sizing:border-box;align-self:stretch;background:#f4f3f0;margin:24px 0 8px;padding:30px 0 26px}'+
+'.sx-pk2{width:100%;min-width:0;box-sizing:border-box;align-self:stretch;background:#f1f0ec;margin:24px 0 8px;padding:30px 0 26px}'+
 '.sx-pk2-in{max-width:1240px;margin:0 auto;min-width:0}'+
 '.sx-pk2-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:0 16px;margin:0 0 18px}'+
 '.sx-pk2-eb{display:inline-flex;align-items:center;gap:6px;color:#c8102e;font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:8px}.sx-pk2-eb svg{width:13px;height:13px}'+
@@ -51,8 +51,9 @@ function css(){if($('#sx-pk2-css'))return;var s=document.createElement('style');
 '.sx-pk2-c{flex:0 0 76%;scroll-snap-align:start;display:flex;flex-direction:column;background:#fff;color:#111!important;text-decoration:none!important;transition:transform .2s,box-shadow .2s}'+
 '.sx-pk2-c:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08)}'+
 '.sx-pk2-im{display:block;position:relative;aspect-ratio:3/4;background:#ecebe7;overflow:hidden}.sx-pk2-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}'+
-'.sx-pk2-sv,.sx-pk2-fs{position:absolute;z-index:2;font-size:10px;font-weight:700;letter-spacing:1.2px;line-height:1;padding:6px 8px;text-transform:uppercase}'+
-'.sx-pk2-sv{top:10px;left:10px;background:#c8102e;color:#fff}.sx-pk2-fs{top:10px;right:10px;background:#111;color:#fff}'+
+'.sx-pk2-bd{position:absolute;z-index:2;left:10px;right:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:5px}'+
+'.sx-pk2-sv,.sx-pk2-fs{font-size:10px;font-weight:700;letter-spacing:1.2px;line-height:1;padding:6px 8px;text-transform:uppercase;white-space:nowrap}'+
+'.sx-pk2-sv{background:#c8102e;color:#fff}.sx-pk2-fs{background:#111;color:#fff}'+
 '.sx-pk2-i{display:flex;flex-direction:column;flex:1;padding:14px 14px 16px}'+
 '.sx-pk2-k{font-size:10px;font-weight:700;letter-spacing:1.6px;color:#c8102e;text-transform:uppercase;margin-bottom:5px}'+
 '.sx-pk2-t{font-size:16px;font-weight:800;line-height:1.2;margin-bottom:5px}'+
@@ -93,7 +94,7 @@ document.head.appendChild(s);}
 function card(o){var sv=o.sep&&o.sep>o.p?o.sep-o.p:0,pr;
 if(o.x3)pr='<span class="sx-pk2-o">20% OFF llevando 3</span><span class="sx-pk2-n">Se aplica solo en el carrito</span>';
 else pr='<span class="sx-pk2-pr"><span class="sx-pk2-p">'+fm(o.p)+'</span>'+(sv?'<span class="sx-pk2-s">'+fm(o.sep)+'</span>':'')+'</span><span class="sx-pk2-tr">'+fm(o.p*0.9)+' con transferencia / efectivo</span>';
-return '<a class="sx-pk2-c" href="'+o.h+'"><span class="sx-pk2-im"><img src="'+o.i+'" alt="'+o.k+' '+o.t+'" loading="lazy">'+(sv?'<span class="sx-pk2-sv">Ahorrás '+fm(sv)+'</span>':(o.x3?'<span class="sx-pk2-sv">20% OFF</span>':''))+(o.fs?'<span class="sx-pk2-fs">Envío gratis</span>':'')+'</span><span class="sx-pk2-i"><span class="sx-pk2-k">'+o.k+'</span><span class="sx-pk2-t">'+o.t+'</span><span class="sx-pk2-d">'+o.d+'</span>'+pr+'<span class="sx-pk2-b">'+(o.x3?'Armar mi pack':'Comprar pack')+'</span></span></a>';}
+return '<a class="sx-pk2-c" href="'+o.h+'"><span class="sx-pk2-im"><img src="'+o.i+'" alt="'+o.k+' '+o.t+'" loading="lazy"><span class="sx-pk2-bd">'+(sv?'<span class="sx-pk2-sv">Ahorrás '+fm(sv)+'</span>':(o.x3?'<span class="sx-pk2-sv">20% OFF</span>':''))+(o.fs?'<span class="sx-pk2-fs">Envío gratis</span>':'')+'</span></span><span class="sx-pk2-i"><span class="sx-pk2-k">'+o.k+'</span><span class="sx-pk2-t">'+o.t+'</span><span class="sx-pk2-d">'+o.d+'</span>'+pr+'<span class="sx-pk2-b">'+(o.x3?'Armar mi pack':'Comprar pack')+'</span></span></a>';}
 function home(){if(!B.classList.contains('template-home'))return 1;[].forEach.call(document.querySelectorAll('.sv-nw .js-item-product'),function(c){if(c.querySelector('a[href*="/productos/pack-x"]'))c.remove();});var old=$('section.sx-pk');if(old)old.remove();if($('.sx-pk2'))return 1;var a=$('section.sv-cats');if(!a)return 0;css();var s=document.createElement('section');s.className='sx-pk2';
 s.innerHTML='<div class="sx-pk2-in"><div class="sx-pk2-top"><div><span class="sx-pk2-eb">'+IC.bolt+'Oferta express · Hasta agotar stock</span><h2 class="sx-pk2-h">Súper Packs</h2><p class="sx-pk2-sub">Precio especial por llevar más. Comprando hoy, llega mañana en moto a CABA y GBA.</p></div><div class="sx-pk2-act"><a class="sx-pk2-all" href="/packs/">Ver todos</a><div class="sx-pk2-nav"><button type="button" aria-label="Anterior" data-d="-1">‹</button><button type="button" aria-label="Siguiente" data-d="1">›</button></div></div></div><div class="sx-pk2-row">'+PK.filter(function(o){return !o.off;}).map(card).join('')+'</div></div>';
 a.parentNode.insertBefore(s,a.nextSibling);var row=$('.sx-pk2-row',s);[].forEach.call(s.querySelectorAll('.sx-pk2-nav button'),function(b){b.addEventListener('click',function(){row.scrollBy({left:(+b.getAttribute('data-d'))*row.clientWidth*0.9,behavior:'smooth'});});});return 1;}

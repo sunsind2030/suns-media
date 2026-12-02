@@ -10,14 +10,12 @@ var PK=[
 {k:'Pack x2',t:'Camisas de Lino',d:'Blanco o negro. Elegís color y talle de cada una.',h:'/productos/pack-x2-camisas-lino-importadas-1254r/',i:CDN+'pack-x2-camisas-lino-613a49bb5ec7cb0c3117962418971018-640-0.webp',p:47900},
 {k:'Pack x2',t:'Bermudas Rústicas',d:'Negro, gris o rosa. Elegís color y talle de cada una.',h:'/productos/pack-x2-bermudas-rusticas-baggy-13uvj/',i:CDN+'pack-x2-bermudas-rusticas-c834a90b601ae1d3b917962420381282-640-0.webp',p:65900},
 {k:'Pack x3',t:'Musculosas',d:'Elegís color y talle de cada una.',h:'/remeras/musculosas/',i:GH+'pack-x3-musculosas.jpg',x3:1},
-{k:'Pack x3',t:'Bermudas Baggy',d:'Los 3 modelos y talles que quieras.',h:'/bermudas-baggy/baggy1/',i:GH+'pack-x3-bermudas-baggy.jpg',x3:1},
-{k:'Pack x3',t:'Jeans',d:'Los 3 modelos y talles que quieras.',h:'/jeans/',i:GH+'pack-x3-jeans.jpg',x3:1},
 {k:'Pack x2',t:'Remeras Over Basic',d:'Blanco o negro. Elegís color y talle de cada una.',h:'/productos/pack-x2-remeras-over-basic-vmy44/',i:CDN+'pack-x2-remeras-basic-fda2bf276fc7ae96c917962422096439-640-0.webp',p:39900}
 ];
 /* Producto suelto -> su pack x2 */
 var UP=[[/\/productos\/conjunto-lino-importado/,'/productos/pack-x2-conjuntos-lino/','2 conjuntos'],[/\/productos\/camisa-lino-/,'/productos/pack-x2-camisas-lino-importadas-1254r/','2 camisas'],[/\/productos\/bermuda-rustica-baggy/,'/productos/pack-x2-bermudas-rusticas-baggy-13uvj/','2 bermudas'],[/\/productos\/remera-over-basic/,'/productos/pack-x2-remeras-over-basic-vmy44/','2 remeras']];
 /* Categorias con promo x3 automatica (aviso arriba del listado) */
-var X3=[['/remeras/musculosas','3 musculosas'],['/bermudas-baggy/baggy1','3 bermudas baggy'],['/jeans','3 jeans']];
+var X3=[['/remeras/musculosas','3 musculosas']];
 function $(s,c){return (c||document).querySelector(s);}
 function fm(n){return '$'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
 function css(){if($('#sx-pk2-css'))return;var s=document.createElement('style');s.id='sx-pk2-css';s.textContent=

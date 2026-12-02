@@ -15,7 +15,7 @@ var T_RUS={n:'Bermuda rústica',c:['Talle','Cintura*','Largo','Botamanga'],r:[['
 var PK=[
 {k:'Pack x2',t:'Conjuntos de Lino',d:'2 conjuntos completos: camisa cuello mao + short.',h:'/productos/pack-x2-conjuntos-lino/',i:CDN+'pack-x2-conjuntos-lino-v3-ec87b3f02f46ef3adb17962476973850-640-0.webp',p:79900,sep:99800,fs:1,u:'Conjunto',
  inc:['2 conjuntos completos de lino importado: camisa cuello mao + short','Elegís color (blanco o negro) y talle de cada conjunto','Fresco, liviano y prolijo: ideal para el verano y las fiestas'],tz:[T_CAM,T_SHO]},
-{k:'Pack x2',t:'Camisas de Lino',d:'2 camisas cuello mao de lino importado.',h:'/productos/pack-x2-camisas-lino-importadas-1254r/',i:CDN+'pack-x2-camisas-lino-613a49bb5ec7cb0c3117962418971018-640-0.webp',p:54900,sep:59800,fs:1,u:'Camisa',
+{k:'Pack x2',t:'Camisas de Lino',d:'2 camisas cuello mao de lino importado.',h:'/productos/pack-x2-camisas-lino-importadas-1254r/',i:CDN+'pack-x2-camisas-lino-portada-c02edd09aadb9987d517962489670601-640-0.webp',p:54900,sep:59800,fs:1,u:'Camisa',
  inc:['2 camisas cuello mao de lino importado','Elegís color (blanco o negro) y talle de cada camisa','Calce regular, manga corta y botones al tono'],tz:[T_CAM]},
 {k:'Pack x2',t:'Bermudas Rústicas',d:'2 bermudas rústicas de calce baggy.',h:'/productos/pack-x2-bermudas-rusticas-baggy-13uvj/',i:CDN+'pack-x2-bermudas-rusticas-portada-24be35b1c529e85d4917962486570454-640-0.webp',p:65900,sep:82000,fs:1,u:'Bermuda',
  inc:['2 bermudas rústicas de calce baggy','Elegís color (negro, gris o rosa) y talle de cada bermuda','Cintura elastizada y largo debajo de la rodilla'],tz:[T_RUS]},

@@ -10,10 +10,10 @@ var PK=[
 {k:'Pack x2',t:'Camisas de Lino',d:'Blanco o negro. Elegís color y talle de cada una.',h:'/productos/pack-x2-camisas-lino-importadas-1254r/',i:CDN+'pack-x2-camisas-lino-613a49bb5ec7cb0c3117962418971018-640-0.webp',p:54900,fs:1},
 {k:'Pack x2',t:'Bermudas Rústicas',d:'Negro, gris o rosa. Elegís color y talle de cada una.',h:'/productos/pack-x2-bermudas-rusticas-baggy-13uvj/',i:CDN+'pack-x2-bermudas-rusticas-v2-84ad40378faa6b06b017962444303078-640-0.webp',p:65900,fs:1},
 {k:'Pack x3',t:'Musculosas',d:'Elegís color y talle de cada una.',h:'/remeras/musculosas/',i:GH+'pack-x3-musculosas.jpg',x3:1},
-{k:'Pack x2',t:'Remeras Over Basic',d:'Blanco o negro. Elegís color y talle de cada una.',h:'/productos/pack-x2-remeras-over-basic-vmy44/',i:CDN+'pack-x2-remeras-basic-fda2bf276fc7ae96c917962422096439-640-0.webp',p:39900,fs:0}
+{k:'Pack x2',t:'Remeras Over Basic',d:'Blanco o negro. Elegís color y talle de cada una.',h:'/productos/pack-x2-remeras-over-basic-vmy44/',i:CDN+'pack-x2-remeras-basic-fda2bf276fc7ae96c917962422096439-640-0.webp',p:59900,fs:0}
 ];
 /* Producto suelto -> su pack x2 */
-var UP=[[/\/productos\/conjunto-lino-importado/,'/productos/pack-x2-conjuntos-lino/'],[/\/productos\/camisa-lino-/,'/productos/pack-x2-camisas-lino-importadas-1254r/'],[/\/productos\/bermuda-rustica-baggy/,'/productos/pack-x2-bermudas-rusticas-baggy-13uvj/'],[/\/productos\/remera-over-basic/,'/productos/pack-x2-remeras-over-basic-vmy44/']];
+var UP=[[/\/productos\/conjunto-lino-importado/,'/productos/pack-x2-conjuntos-lino/'],[/\/productos\/camisa-lino-/,'/productos/pack-x2-camisas-lino-importadas-1254r/'],[/\/productos\/bermuda-rustica-baggy/,'/productos/pack-x2-bermudas-rusticas-baggy-13uvj/']];
 function pk(h){var r=null;h=h.replace(/\/?$/,'/');PK.forEach(function(o){if(o.h===h)r=o;});return r;}
 /* Categorias con promo x3 automatica (aviso arriba del listado) */
 var X3=[['/remeras/musculosas','3 musculosas']];

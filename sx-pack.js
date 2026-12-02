@@ -13,13 +13,14 @@ var T_RUS={n:'Bermuda rústica',c:['Talle','Cintura*','Largo','Botamanga'],r:[['
    Si cambian los precios en Tiendanube, actualizar p y sep aca.
    fs = envio gratis. off:1 = no se muestra (producto oculto). x3 = promo automatica en el carrito. */
 var PK=[
-{k:'Pack x2',t:'Conjuntos de Lino',d:'2 conjuntos completos: camisa cuello mao + short.',h:'/productos/pack-x2-conjuntos-lino/',i:CDN+'pack-x2-conjuntos-lino-portada-68d7d826341f3c187317962492883530-640-0.webp',p:79900,sep:99800,fs:1,u:'Conjunto',
- inc:['2 conjuntos completos de lino importado: camisa cuello mao + short','Elegís color (blanco o negro) y talle de cada conjunto','Fresco, liviano y prolijo: ideal para el verano y las fiestas'],tz:[T_CAM,T_SHO]},
-{k:'Pack x2',t:'Camisas de Lino',d:'2 camisas cuello mao de lino importado.',h:'/productos/pack-x2-camisas-lino-importadas-1254r/',i:CDN+'pack-x2-camisas-lino-portada-c02edd09aadb9987d517962489670601-640-0.webp',p:54900,sep:59800,fs:1,u:'Camisa',
+{k:'Pack x2',t:'Conjuntos de Lino',d:'2 conjuntos completos: camisa cuello mao + short.',h:'/productos/pack-x2-conjuntos-lino/',i:CDN+'pack-x2-conjuntos-lino-portada-68d7d826341f3c187317962492883530-640-0.webp',p:79889,sep:99800,fs:1,u:'Conjunto',
+ inc:['2 conjuntos completos de lino importado: camisa cuello mao + short','Elegís color (blanco o negro) y talle de cada conjunto','Fresco, liviano y prolijo: ideal para el verano y las fiestas'],tz:[T_CAM,T_SHO],
+ bn:[['leaf','Lino importado','Fibra natural, fresca y respirable. Ideal para los días de calor.'],['mao','Cuello mao','Camisa con un look moderno y prolijo, sin el cuello clásico.'],['feather','Fresco y liviano','No da calor ni se pega al cuerpo. Cómodo de la mañana a la noche.'],['short','Short cómodo','Cintura elastizada sin cordón, con bolsillos laterales y trasero.'],['layers','Listo para usar','Conjunto armado sin pensar qué combinar. También va por separado.'],['gift','Para regalar','Uno para vos y otro para regalar en las fiestas.']]},
+{k:'Pack x2',t:'Camisas de Lino',d:'2 camisas cuello mao de lino importado.',h:'/productos/pack-x2-camisas-lino-importadas-1254r/',i:CDN+'pack-x2-camisas-lino-portada-c02edd09aadb9987d517962489670601-640-0.webp',p:55444,sep:59800,fs:1,u:'Camisa',
  inc:['2 camisas cuello mao de lino importado','Elegís color (blanco o negro) y talle de cada camisa','Calce regular, manga corta y botones al tono'],tz:[T_CAM],
  bn:[['leaf','Lino importado','Fibra natural, fresca y respirable. Ideal para los días de calor.'],['mao','Cuello mao','Un look moderno y prolijo, sin el cuello clásico de camisa.'],['feather','Liviana','No da calor ni se pega al cuerpo. Cómoda de la mañana a la noche.'],['layers','Combina con todo','Con bermuda, jean o short de lino. Va de día y para las fiestas.'],['ruler','Calce regular','Manga corta y corte cómodo: elegí tu talle de siempre.'],['btn','Botones al tono','Terminación prolija en blanco o negro, a tono con la tela.']],
- xs:{t:'¿Querés el conjunto completo?',d:'Sumá el short de lino: Pack x2 Conjuntos por $79.900',h:'/productos/pack-x2-conjuntos-lino/'}},
-{k:'Pack x2',t:'Bermudas Rústicas',d:'2 bermudas rústicas de calce baggy.',h:'/productos/pack-x2-bermudas-rusticas-baggy-13uvj/',i:CDN+'pack-x2-bermudas-rusticas-portada-24be35b1c529e85d4917962486570454-640-0.webp',p:65900,sep:82000,fs:1,u:'Bermuda',
+ xs:{t:'¿Querés el conjunto completo?',d:'Sumá el short de lino: Pack x2 Conjuntos a $71.900 con transferencia',h:'/productos/pack-x2-conjuntos-lino/'}},
+{k:'Pack x2',t:'Bermudas Rústicas',d:'2 bermudas rústicas de calce baggy.',h:'/productos/pack-x2-bermudas-rusticas-baggy-13uvj/',i:CDN+'pack-x2-bermudas-rusticas-portada-24be35b1c529e85d4917962486570454-640-0.webp',p:66556,sep:82000,fs:1,u:'Bermuda',
  inc:['2 bermudas rústicas de calce baggy','Elegís color (negro, gris o rosa) y talle de cada bermuda','Cintura elastizada y largo debajo de la rodilla'],tz:[T_RUS]},
 {k:'Pack x3',t:'Musculosas',d:'3 musculosas slim fit, del color y talle que quieras.',h:'/remeras/musculosas/',i:'https://cdn.jsdelivr.net/gh/sunsind2030/suns-media@91de03e00afa1379d5e13e09e611c5b9f325a179/pack-x3-musculosas-portada.jpg',x3:1},
 {k:'Pack x2',t:'Remeras Over Basic',d:'2 remeras oversize lisas.',h:'/productos/pack-x2-remeras-over-basic-vmy44/',i:CDN+'pack-x2-remeras-basic-fda2bf276fc7ae96c917962422096439-640-0.webp',p:59900,sep:0,fs:0,off:1,u:'Remera',
@@ -41,9 +42,12 @@ feather:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4c-7 0-12 4-13
 layers:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 9 5-9 5-9-5zM3 14l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
 ruler:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15 15 3l6 6L9 21zM7 11l2 2M10 8l2 2M13 5l2 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>',
 btn:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="1.2" fill="currentColor"/><circle cx="14" cy="10" r="1.2" fill="currentColor"/><circle cx="10" cy="14" r="1.2" fill="currentColor"/><circle cx="14" cy="14" r="1.2" fill="currentColor"/></svg>',
+short:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14l1.5 15-6 1L12 10l-2.5 10-6-1zM5 7h14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+gift:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-1-3-5-4-5-1.5S10 7 12 7zm0 0c1-3 5-4 5-1.5S14 7 12 7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
 arrow:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
 function lp(){var t='';try{var v=window.LS&&LS.variants;if(v&&v.length)t=String(v[0].price_short||'');}catch(e){}if(!t){var el=document.querySelector('.js-price-display');if(el)t=el.textContent;}var n=+t.replace(/[^\d,]/g,'').replace(',','.');return n>0?n:0;}
 function $(s,c){return (c||document).querySelector(s);}
+function f100(n){return Math.floor(n/100)*100;}
 function fm(n){return '$'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
 function pk(h){var r=null;h=h.replace(/\/?$/,'/');PK.forEach(function(o){if(o.h===h)r=o;});return r;}
 function css(){if($('#sx-pk2-css'))return;var s=document.createElement('style');s.id='sx-pk2-css';s.textContent=
@@ -103,7 +107,7 @@ function css(){if($('#sx-pk2-css'))return;var s=document.createElement('style');
 '.sx-pi-q{border-bottom:1px solid #ececec}.sx-pi-q:last-child{border-bottom:0}.sx-pi-q summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;font-weight:700;padding:11px 0;color:#111}.sx-pi-q summary::-webkit-details-marker{display:none}.sx-pi-q summary:after{content:"+";font-size:18px;font-weight:400}.sx-pi-q[open] summary:after{content:"–"}.sx-pi-q p{font-size:13px;line-height:1.5;color:#444;margin:0 0 12px}';
 document.head.appendChild(s);}
 /* ---------- Home ---------- */
-function card(o){var sv=o.sep&&o.sep>o.p?o.sep-o.p:0,pr;
+function card(o){var sv=o.sep&&o.sep>o.p?f100(o.sep-o.p):0,pr;
 if(o.x3)pr='<span class="sx-pk2-o">20% OFF llevando 3</span><span class="sx-pk2-n">Se aplica solo en el carrito</span>';
 else pr='<span class="sx-pk2-pr"><span class="sx-pk2-p">'+fm(o.p)+'</span>'+(sv?'<span class="sx-pk2-s">'+fm(o.sep)+'</span>':'')+'</span><span class="sx-pk2-tr">'+fm(o.p*0.9)+' con transferencia / efectivo</span>';
 return '<a class="sx-pk2-c" href="'+o.h+'"><span class="sx-pk2-im"><img src="'+o.i+'" alt="'+o.k+' '+o.t+'" loading="lazy"><span class="sx-pk2-bd">'+(sv?'<span class="sx-pk2-sv">Ahorrás '+fm(sv)+'</span>':(o.x3?'<span class="sx-pk2-sv">20% OFF</span>':''))+(o.fs?'<span class="sx-pk2-fs">Envío gratis</span>':'')+'</span></span><span class="sx-pk2-i"><span class="sx-pk2-k">'+o.k+'</span><span class="sx-pk2-t">'+o.t+'</span><span class="sx-pk2-d">'+o.d+'</span>'+pr+'<span class="sx-pk2-b">'+(o.x3?'Armar mi pack':'Comprar pack')+'</span></span></a>';}
@@ -115,7 +119,7 @@ function tbl(t){return '<p class="sx-pi-tn">'+t.n+'</p><table class="sx-pi-t"><t
 function qa(q,a){return '<details class="sx-pi-q"><summary>'+q+'</summary><p>'+a+'</p></details>';}
 function page(){if(!/\/productos\/pack-x\d/.test(location.pathname))return 1;var o=pk(location.pathname);if(!o)return 1;css();
 var pc=$('.js-price-container'),fo=$('form.js-product-form');if(!pc||!fo)return 0;
-if(!$('.sx-po')){var P=lp()||o.p,sv=o.sep&&o.sep>P?o.sep-P:0,b=document.createElement('div');b.className='sx-po';
+if(!$('.sx-po')){var P=lp()||o.p,sv=o.sep&&o.sep>P?f100(o.sep-P):0,b=document.createElement('div');b.className='sx-po';
 b.innerHTML='<div class="sx-po-top">'+IC.bolt+'Oferta express · Hasta agotar stock</div>'+
 '<div class="sx-po-b">'+(sv?'<div class="sx-po-r"><span>Comprando por separado</span><s>'+fm(o.sep)+'</s></div><div class="sx-po-r sx-po-big"><span>Con el pack</span><b>'+fm(P)+'</b></div><span class="sx-po-sv">Ahorrás '+fm(sv)+' · '+Math.round(sv*100/o.sep)+'% OFF</span>':'<div class="sx-po-r sx-po-big"><span>Precio del pack</span><b>'+fm(P)+'</b></div>')+
 '<div class="sx-po-tr">o '+fm(P*0.9)+' pagando con transferencia o efectivo</div></div>'+
@@ -135,7 +139,7 @@ fo.parentNode.insertBefore(s,fo.nextSibling);}
 return 1;}
 function fsp(){if(!/\/productos\/pack-x\d/.test(location.pathname))return 1;var o=pk(location.pathname);B.classList.add(o&&!o.fs?'sx-pkn':'sx-fsp');return 1;}
 /* ---------- Avisos ---------- */
-function up(){if(!/\/productos\//.test(location.pathname)||/\/productos\/pack-x/.test(location.pathname)||$('.sx-lp'))return 1;var m=null;UP.forEach(function(u){if(u[0].test(location.pathname))m=u;});if(!m)return 1;var o=pk(m[1]);if(!o||o.off)return 1;var pc=$('.js-price-container');if(!pc)return 0;var sv=o.sep&&o.sep>o.p?o.sep-o.p:0;var l=document.createElement('a');l.className='sx-lp';l.href=m[1];l.innerHTML='<span><b>Llevá 2 por '+fm(o.p)+'</b>'+(sv?' y ahorrás '+fm(sv):'')+(o.fs?' · envío gratis':'')+'</span><span>Ver pack</span>';pc.parentNode.insertBefore(l,pc.nextSibling);return 1;}
+function up(){if(!/\/productos\//.test(location.pathname)||/\/productos\/pack-x/.test(location.pathname)||$('.sx-lp'))return 1;var m=null;UP.forEach(function(u){if(u[0].test(location.pathname))m=u;});if(!m)return 1;var o=pk(m[1]);if(!o||o.off)return 1;var pc=$('.js-price-container');if(!pc)return 0;var sv=o.sep&&o.sep>o.p?f100(o.sep-o.p):0;var l=document.createElement('a');l.className='sx-lp';l.href=m[1];l.innerHTML='<span><b>Llevá 2 por '+fm(o.p*0.9)+'</b> con transferencia'+(sv?' y ahorrás '+fm(sv):'')+(o.fs?' · envío gratis':'')+'</span><span>Ver pack</span>';pc.parentNode.insertBefore(l,pc.nextSibling);return 1;}
 function x3c(){if(/\/productos\//.test(location.pathname)||$('.sx-x3c'))return 1;var p=location.pathname,m=null;X3.forEach(function(x){if(!m&&p.indexOf(x[0])===0)m=x;});if(!m)return 1;var g=$('.js-product-table, .js-products-grid, .product-grid, [data-store="category-grid"]');if(!g)return 0;css();var d=document.createElement('div');d.className='sx-x3 sx-x3c';d.innerHTML='<span><b>Pack x3: llevando '+m[1]+', 20% OFF</b> automático en el carrito. Elegí los colores y talles que quieras.</span>';g.parentNode.insertBefore(d,g);return 1;}
 /* ---------- Etiqueta de % OFF en tarjetas ---------- */
 function tl(w){var r=w.getBoundingClientRect();return [].some.call(w.querySelectorAll('span,div'),function(e){if(e.classList.contains('sx-off')||e.children.length||!e.textContent.trim())return 0;var b=e.getBoundingClientRect();return b.width>0&&b.top-r.top<24&&b.left-r.left<40;});}

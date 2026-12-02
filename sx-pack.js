@@ -17,7 +17,7 @@ var PK=[
  inc:['2 conjuntos completos de lino importado: camisa cuello mao + short','Elegís color (blanco o negro) y talle de cada conjunto','Fresco, liviano y prolijo: ideal para el verano y las fiestas'],tz:[T_CAM,T_SHO]},
 {k:'Pack x2',t:'Camisas de Lino',d:'2 camisas cuello mao de lino importado.',h:'/productos/pack-x2-camisas-lino-importadas-1254r/',i:CDN+'pack-x2-camisas-lino-613a49bb5ec7cb0c3117962418971018-640-0.webp',p:54900,sep:59800,fs:1,u:'Camisa',
  inc:['2 camisas cuello mao de lino importado','Elegís color (blanco o negro) y talle de cada camisa','Calce regular, manga corta y botones al tono'],tz:[T_CAM]},
-{k:'Pack x2',t:'Bermudas Rústicas',d:'2 bermudas rústicas de calce baggy.',h:'/productos/pack-x2-bermudas-rusticas-baggy-13uvj/',i:CDN+'pack-x2-bermudas-rusticas-v3-356e172450dd80f90d17962478919833-640-0.webp',p:65900,sep:82000,fs:1,u:'Bermuda',
+{k:'Pack x2',t:'Bermudas Rústicas',d:'2 bermudas rústicas de calce baggy.',h:'/productos/pack-x2-bermudas-rusticas-baggy-13uvj/',i:CDN+'pack-x2-bermudas-rusticas-portada-24be35b1c529e85d4917962486570454-640-0.webp',p:65900,sep:82000,fs:1,u:'Bermuda',
  inc:['2 bermudas rústicas de calce baggy','Elegís color (negro, gris o rosa) y talle de cada bermuda','Cintura elastizada y largo debajo de la rodilla'],tz:[T_RUS]},
 {k:'Pack x3',t:'Musculosas',d:'3 musculosas slim fit, del color y talle que quieras.',h:'/remeras/musculosas/',i:GH+'pack-x3-musculosas.jpg',x3:1},
 {k:'Pack x2',t:'Remeras Over Basic',d:'2 remeras oversize lisas.',h:'/productos/pack-x2-remeras-over-basic-vmy44/',i:CDN+'pack-x2-remeras-basic-fda2bf276fc7ae96c917962422096439-640-0.webp',p:59900,sep:0,fs:0,off:1,u:'Remera',

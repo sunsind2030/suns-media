@@ -6,9 +6,9 @@ window.sxPack=function(){var t=0,r=document.querySelectorAll('.js-cart-item');if
 var B=document.body,CDN='https://acdn-us.mitiendanube.com/stores/003/374/396/products/',GH='https://cdn.jsdelivr.net/gh/sunsind2030/suns-media@main/';
 /* Packs en el orden de la home. p = precio de lista (si cambia el precio del pack en Tiendanube, actualizarlo aca). x3 = promo automatica en el carrito. */
 var PK=[
-{k:'Pack x2',t:'Conjuntos de Lino',d:'Camisa + short. Elegís color y talle de cada uno.',h:'/productos/pack-x2-conjuntos-lino/',i:CDN+'pack-x2-conjuntos-lino-portada-texto-d8c281c73b10ac731217961908871170-640-0.webp',p:79900},
+{k:'Pack x2',t:'Conjuntos de Lino',d:'Camisa + short. Elegís color y talle de cada uno.',h:'/productos/pack-x2-conjuntos-lino/',i:CDN+'pack-x2-conjuntos-lino-v2-131f492a9591861b7617962445253835-640-0.webp',p:79900},
 {k:'Pack x2',t:'Camisas de Lino',d:'Blanco o negro. Elegís color y talle de cada una.',h:'/productos/pack-x2-camisas-lino-importadas-1254r/',i:CDN+'pack-x2-camisas-lino-613a49bb5ec7cb0c3117962418971018-640-0.webp',p:47900},
-{k:'Pack x2',t:'Bermudas Rústicas',d:'Negro, gris o rosa. Elegís color y talle de cada una.',h:'/productos/pack-x2-bermudas-rusticas-baggy-13uvj/',i:CDN+'pack-x2-bermudas-rusticas-c834a90b601ae1d3b917962420381282-640-0.webp',p:65900},
+{k:'Pack x2',t:'Bermudas Rústicas',d:'Negro, gris o rosa. Elegís color y talle de cada una.',h:'/productos/pack-x2-bermudas-rusticas-baggy-13uvj/',i:CDN+'pack-x2-bermudas-rusticas-v2-84ad40378faa6b06b017962444303078-640-0.webp',p:65900},
 {k:'Pack x3',t:'Musculosas',d:'Elegís color y talle de cada una.',h:'/remeras/musculosas/',i:GH+'pack-x3-musculosas.jpg',x3:1},
 {k:'Pack x2',t:'Remeras Over Basic',d:'Blanco o negro. Elegís color y talle de cada una.',h:'/productos/pack-x2-remeras-over-basic-vmy44/',i:CDN+'pack-x2-remeras-basic-fda2bf276fc7ae96c917962422096439-640-0.webp',p:39900}
 ];

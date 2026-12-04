@@ -268,3 +268,93 @@ function fix(){[].forEach.call(document.querySelectorAll('.sx-pk2-tr'),function(
 fix();
 var q;new MutationObserver(function(){if(q)return;q=setTimeout(function(){q=0;fix();},300);}).observe(document.body,{childList:true,subtree:true});
 })();
+
+/* SUNS · Contador "comprando hoy antes de las 23:59 te llega mañana": barra roja fija arriba en todas las paginas + caja en producto (abajo del precio) + caja en carrito. Reemplaza a la vista el cartel chico .suns-envio (app timer-envio-suns), que queda oculto. */
+(function(){
+if(window.sxEta)return;window.sxEta=1;
+/* Dias SIN entrega en moto: NO_DIAS = dias de la semana (0=domingo) y NO_FECHAS = feriados (AAAA-MM-DD). Si mañana no hay entrega, en vez del contador se muestra el dia que llega. */
+var NO_DIAS=[0];
+var NO_FECHAS=['2026-12-07','2026-12-08','2026-12-25','2027-01-01'];
+var ZONA='CABA y GBA',ZCORTA='CABA/GBA';
+var DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+function p2(n){return (n<10?'0':'')+n;}
+function ymd(d){return d.toISOString().slice(0,10);}
+function hayEntrega(d){return NO_DIAS.indexOf(d.getUTCDay())<0&&NO_FECHAS.indexOf(ymd(d))<0;}
+function calc(){
+  var ar=new Date(Date.now()-3*36e5);
+  var hoy=Date.UTC(ar.getUTCFullYear(),ar.getUTCMonth(),ar.getUTCDate());
+  var man=new Date(hoy+864e5),nx=man,k=0;
+  while(!hayEntrega(nx)&&k++<20)nx=new Date(nx.getTime()+864e5);
+  var s=Math.max(0,Math.floor((hoy+864e5-ar.getTime())/1000));
+  return {cuenta:nx.getTime()===man.getTime(),dia:DIAS[nx.getUTCDay()]+' '+nx.getUTCDate(),h:Math.floor(s/3600),m:Math.floor(s%3600/60),s:s%60};
+}
+var ICO='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6M12 2v3"/></svg>';
+var CLK='<span class="sx-eta-c"><u data-k="h"></u><i>:</i><u data-k="m"></u><i>:</i><u data-k="s"></u></span>';
+var css='.suns-envio{display:none!important}'
++'.sx-eta{background:#c8102e;color:#fff;font-family:inherit;position:relative;z-index:2}'
++'.sx-eta-in{display:flex;align-items:center;justify-content:center;gap:14px;min-height:34px;padding:5px 12px;font-size:12px;line-height:1.25;letter-spacing:.02em;text-align:left}'
++'.sx-eta-t{display:flex;align-items:center;gap:7px}.sx-eta-t svg{flex:0 0 auto}'
++'.sx-eta-t b{font-weight:700;text-transform:uppercase;letter-spacing:.04em}'
++'.sx-eta-t em{font-style:normal;opacity:.8}'
++'.sx-eta-m{display:none}'
++'.sx-eta-c{display:inline-flex;align-items:center;gap:3px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}'
++'.sx-eta-c u{text-decoration:none;display:inline-block;min-width:24px;padding:3px 0;border-radius:3px;background:#fff;color:#c8102e;text-align:center;font-size:13px;line-height:1}'
++'.sx-eta-c i{font-style:normal;opacity:.85}'
++'.sx-eta-pp{display:flex;gap:12px;align-items:center;margin:4px 0 18px;padding:12px 14px;border:1px solid #111;border-left:4px solid #c8102e;background:#fff;color:#111;font-family:inherit;text-align:left}'
++'.sx-eta-pp>svg{flex:0 0 auto;color:#c8102e;width:22px;height:22px}'
++'.sx-eta-pt{flex:1 1 auto;min-width:0}'
++'.sx-eta-pp p{margin:0;line-height:1.35}'
++'.sx-eta-pp .sx-eta-p1{font-size:14px;font-weight:600}.sx-eta-pp .sx-eta-p1 b{color:#c8102e;text-transform:uppercase;letter-spacing:.02em}'
++'.sx-eta-pp .sx-eta-p2{font-size:12px;color:#666;margin-top:3px}'
++'.sx-eta-pc{flex:0 0 auto;text-align:right}.sx-eta-pc small{display:block;font-size:10px;color:#777;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}'
++'.sx-eta-pc .sx-eta-c{color:#111}.sx-eta-pc .sx-eta-c u{background:#111;color:#fff;min-width:26px;padding:4px 0;font-size:14px}'
++'.sx-eta-cart{margin:0 0 14px}'
++'@media(max-width:767px){.sx-eta-in{gap:8px;min-height:32px;padding:4px 6px;font-size:10.5px;letter-spacing:0}.sx-eta-d{display:none}.sx-eta-m{display:inline}'
++'.sx-eta-t{gap:5px}.sx-eta-t svg{width:13px;height:13px}.sx-eta-c u{min-width:19px;font-size:11.5px;padding:3px 0}'
++'.sx-eta-pp{padding:11px 12px;gap:10px}.sx-eta-pp>svg{width:18px;height:18px}.sx-eta-pp .sx-eta-p1{font-size:13px}.sx-eta-pp .sx-eta-p2{font-size:11px}'
++'.sx-eta-pc .sx-eta-c u{min-width:22px;font-size:12.5px}}';
+var st=document.createElement('style');st.id='sx-eta-css';st.textContent=css;document.head.appendChild(st);
+var bar=document.createElement('div');bar.className='sx-eta';bar.setAttribute('role','note');
+var pp=document.createElement('div');pp.className='sx-eta-pp';
+var ct=document.createElement('div');ct.className='sx-eta-pp sx-eta-cart';
+var lastKey='';
+function caja(t1,t2,reloj){return ICO+'<div class="sx-eta-pt"><p class="sx-eta-p1">'+t1+'</p><p class="sx-eta-p2">'+t2+'</p></div>'+(reloj?'<div class="sx-eta-pc"><small>Te quedan</small>'+CLK+'</div>':'');}
+function render(){
+  var c=calc(),key=c.cuenta+'|'+c.dia;
+  if(key!==lastKey){
+    lastKey=key;
+    if(c.cuenta){
+      var t2='Envío en moto a '+ZONA+' · Por Correo Argentino se despacha mañana';
+      bar.innerHTML='<div class="sx-eta-in"><span class="sx-eta-t">'+ICO+'<span class="sx-eta-d">Comprá hoy antes de las 23:59 y te llega <b>mañana '+c.dia+'</b><em> · Envío en moto '+ZONA+'</em></span><span class="sx-eta-m">Comprá hoy y te llega <b>mañana</b><em> · '+ZCORTA+'</em></span></span>'+CLK+'</div>';
+      pp.innerHTML=caja('Comprá hoy antes de las 23:59 y te llega <b>mañana '+c.dia+'</b>',t2,1);
+      ct.innerHTML=caja('Terminá tu compra antes de las 23:59 y te llega <b>mañana '+c.dia+'</b>',t2,1);
+    }else{
+      var t3='Envío en moto a '+ZONA+' · Por Correo Argentino se despacha el '+c.dia;
+      bar.innerHTML='<div class="sx-eta-in"><span class="sx-eta-t">'+ICO+'<span class="sx-eta-d">Envío en moto '+ZONA+' · Comprando hoy te llega el <b>'+c.dia+'</b></span><span class="sx-eta-m">Moto '+ZCORTA+' · Te llega el <b>'+c.dia+'</b></span></span></div>';
+      pp.innerHTML=caja('Comprando hoy te llega el <b>'+c.dia+'</b>',t3,0);
+      ct.innerHTML=caja('Terminando tu compra hoy te llega el <b>'+c.dia+'</b>',t3,0);
+    }
+  }
+  if(c.cuenta){
+    var v={h:p2(c.h),m:p2(c.m),s:p2(c.s)};
+    [bar,pp,ct].forEach(function(el){[].forEach.call(el.querySelectorAll('[data-k]'),function(u){var t=v[u.getAttribute('data-k')];if(u.textContent!==t)u.textContent=t;});});
+  }
+}
+function esViejo(e){return !!(e&&e.classList&&e.classList.contains('suns-envio'));}
+function place(){
+  var hd=document.querySelector('.js-head-main');
+  if(hd&&bar.parentNode!==hd){var ad=hd.querySelector('.js-adbar'),row=hd.querySelector('.js-head-row');if(ad&&ad.parentNode===hd)hd.insertBefore(bar,ad.nextSibling);else hd.insertBefore(bar,row&&row.parentNode===hd?row:hd.firstChild);}
+  /* producto: abajo del precio (despues del cartel viejo oculto, si esta) */
+  var pc=document.querySelector('#single-product .js-price-container');
+  if(pc&&pc.parentNode){var ref=esViejo(pc.nextElementSibling)?pc.nextElementSibling:pc;if(pp.previousElementSibling!==ref)ref.parentNode.insertBefore(pp,ref.nextSibling);}
+  else{var f=document.querySelector('#product_form');if(f&&!f.contains(pp)){var b=f.querySelector('.js-addtocart'),r=b;while(r&&r.parentNode!==f)r=r.parentNode;if(r)f.insertBefore(pp,r);}}
+  /* carrito: arriba del boton de finalizar compra */
+  var gos=[].slice.call(document.querySelectorAll('input[name="go_to_checkout"]')),go=gos.filter(function(g){return g.offsetParent;})[0]||gos[0];
+  if(go){var btn=go.closest('.cart-button-container')||go.parentElement,r2=esViejo(btn.previousElementSibling)?btn.previousElementSibling:btn;if(ct.nextElementSibling!==r2)r2.parentNode.insertBefore(ct,r2);}
+  else if(ct.parentNode)ct.parentNode.removeChild(ct);
+  /* oculta el timer viejo de Wigy (no la Tabla de talles) */
+  [].forEach.call(document.querySelectorAll('.js-nubesdk-slot .nube-button'),function(b){var t=b.textContent;if((/pedido sale/i.test(t)||(/Comprando hoy/i.test(t)&&/Te quedan/i.test(t)))&&!/talles/i.test(t)&&b.style.getPropertyValue('display')!=='none')b.style.setProperty('display','none','important');});
+}
+render();place();
+setInterval(function(){render();place();},1000);
+})();

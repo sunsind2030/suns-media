@@ -231,3 +231,16 @@ function all(){[].forEach.call(document.querySelectorAll('.js-item-product'),car
 all();
 var q;new MutationObserver(function(){if(q)return;q=setTimeout(function(){q=0;all();},250);}).observe(document.body,{childList:true,subtree:true});
 })();
+
+/* SUNS · Tarjetas: productos con precio promocional -> un solo cartel negro "EN DESCUENTO -X%" (reemplaza NEW y el % OFF rojo) */
+(function(){
+if(window.__sxDisc)return;window.__sxDisc=1;
+var css='.js-item-product.sx-disc .sx-new-wrap{display:none!important}'
++'.js-item-product .sx-off.sx-offb{background:#000!important;color:#fff!important;font:700 9.5px/1 Montserrat,Arial,sans-serif!important;letter-spacing:.12em!important;text-transform:uppercase;padding:5px 8px 4px!important;border-radius:2px!important;white-space:nowrap}'
++'.js-item-product .sx-off.sx-offb b{font-weight:800;letter-spacing:.04em;margin-left:5px;padding-left:6px;border-left:1px solid rgba(255,255,255,.35)}'
++'@media(max-width:767px){.js-item-product .sx-off.sx-offb{font-size:8.5px!important;padding:4px 6px 3px!important;letter-spacing:.1em!important}.js-item-product .sx-off.sx-offb b{margin-left:4px;padding-left:5px}}';
+var st=document.createElement('style');st.id='sx-disc-css';st.textContent=css;document.head.appendChild(st);
+function run(){[].forEach.call(document.querySelectorAll('.js-item-product .sx-off'),function(o){if(o.classList.contains('sx-offb'))return;var m=o.textContent.match(/(\d+)/);if(!m)return;o.innerHTML='En descuento<b>-'+m[1]+'%</b>';o.classList.add('sx-offb');var c=o.closest('.js-item-product');if(c)c.classList.add('sx-disc');});}
+run();
+var q;new MutationObserver(function(){if(q)return;q=setTimeout(function(){q=0;run();},300);}).observe(document.body,{childList:true,subtree:true});
+})();

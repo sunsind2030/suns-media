@@ -203,3 +203,35 @@ var n=0,iv=setInterval(function(){place();if(++n>40)clearInterval(iv);},250);
 setInterval(upd,1500);
 try{window.matchMedia('(max-width:767px)').addEventListener('change',place);}catch(e){}
 })();
+
+/* SUNS · Tarjetas de producto estilo Sport: precio con transferencia + "10% de descuento" + "Hasta 20% OFF llevando más" */
+(function(){
+if(window.__sxCard)return;window.__sxCard=1;
+var css='.js-item-product.sxc-on .product-item-price-container,.js-item-product.sxc-on .js-payment-discount-price-product-container,.js-item-product.sxc-on .js-max-installments-container{display:none!important}'
++'.sxc{display:block;margin:2px 0 4px}'
++'.sxc-p{font-family:Montserrat,Arial,sans-serif;font-size:16px;font-weight:800;color:#000;line-height:1.2;letter-spacing:-.01em}'
++'.sxc-p span{display:inline-block;white-space:nowrap;font-size:11px;font-weight:500;color:#888;letter-spacing:0;margin-left:4px}'
++'.sxc-w{display:block;line-height:0;margin:6px 0 0}'
++'.sxc-t{display:inline-block;padding:4px 7px 3px;background:#000;color:#fff;border-radius:3px;font:700 9.5px/1.1 Montserrat,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}'
++'.sxc-l{display:block;margin-top:6px;font:700 11px/1.25 Montserrat,Arial,sans-serif;color:#c8102e;text-wrap:balance}'
++'@media(max-width:767px){.sxc-p{font-size:15px}.sxc-p span{font-size:10.5px;margin-left:3px}.sxc-t{font-size:8.5px;padding:3px 6px 2px}.sxc-l{font-size:10.5px}}';
+var st=document.createElement('style');st.id='sxc-css';st.textContent=css;document.head.appendChild(st);
+function fmt(n){return '$'+String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
+function num(t){var m=(t||'').replace(/\s/g,'').match(/([\d.]+)(?:,(\d{1,2}))?/);return m?parseFloat(m[1].replace(/\./g,'')+'.'+(m[2]||'0')):0;}
+function card(it){
+  if(it.classList.contains('sxc-on'))return;
+  var name=it.querySelector('.js-item-name');if(!name)return;
+  var pd=it.querySelector('.js-payment-discount-price-product'),pp=it.querySelector('.js-price-display');
+  var t=(pd&&num(pd.textContent))||(pp?Math.round(num(pp.textContent)*0.9):0);if(!t)return;
+  var pack=/^\s*pack x/i.test(name.textContent);
+  var d=document.createElement('div');d.className='sxc';
+  d.innerHTML='<div class="sxc-p">'+fmt(t)+'<span>con transferencia</span></div><span class="sxc-w"><span class="sxc-t">10% de descuento</span></span>'+(pack?'':'<span class="sxc-l">Hasta 20% OFF llevando más</span>');
+  var ref=it.querySelector('.product-item-price-container')||name;
+  ref.parentNode.insertBefore(d,ref.nextSibling);
+  [].forEach.call(it.querySelectorAll('.product-item-price-container,.js-payment-discount-price-product-container,.js-max-installments-container'),function(e){e.style.setProperty('display','none','important');});
+  it.classList.add('sxc-on');
+}
+function all(){[].forEach.call(document.querySelectorAll('.js-item-product'),card);}
+all();
+var q;new MutationObserver(function(){if(q)return;q=setTimeout(function(){q=0;all();},250);}).observe(document.body,{childList:true,subtree:true});
+})();

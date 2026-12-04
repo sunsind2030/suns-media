@@ -148,39 +148,35 @@ var n=0;(function t(){var a=home(),b=up(),c=fsp(),d=page(),e=x3c();off();if(!(a&
 var q;new MutationObserver(function(){if(q)return;q=setTimeout(function(){q=0;off();home();fsp();page();},300);}).observe(B,{childList:true,subtree:true});
 })();
 
-/* SUNS · Inicio: escalera de descuentos bien visible (compu: abajo de categorias · celular: abajo del banner) */
+/* SUNS · Inicio: escalera de descuentos Navi Suns, minimalista (compu: abajo de categorias · celular: abajo del banner) */
 (function(){
 var C=document.querySelector('.js-home-sections-container');if(!C||document.querySelector('.sx-esc'))return;
 var TIERS=[[82500,5],[109500,10],[164500,15],[274500,20]];
-var DOTS=['#c4c4c4','#8f8f8f','#4d4d4d','#000'];
+var DOTS=['#cfcfcf','#9a9a9a','#555','#111'];
 function $f(n){return '$'+String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
 function cartSub(){try{return (LS.cart&&LS.cart.subtotal||0)/100;}catch(e){return 0;}}
-var css='.sx-esc{padding:36px 16px 30px;text-align:center;background:#fff;border-top:1px solid #ececec;border-bottom:1px solid #ececec;font-family:Montserrat,Arial,sans-serif;color:#000}'
+var css='.sx-esc{padding:34px 16px 30px;text-align:center;background:#fff;border-top:1px solid #eee;border-bottom:1px solid #eee;font-family:Montserrat,Arial,sans-serif;color:#111}'
 +'.sx-esc p{margin:0}'
-+'.sx-esc-ey{font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#c8102e;margin-bottom:8px!important}'
-+'.sx-esc-t{font-family:"Inter Tight",Montserrat,Arial,sans-serif;font-size:28px;font-weight:700;line-height:1.05;letter-spacing:-.01em;text-transform:uppercase}'
-+'.sx-esc-s{font-size:13px;line-height:1.45;color:#555;max-width:520px;margin:8px auto 28px!important}'
-+'.sx-esc-bar{position:relative;display:flex;max-width:760px;margin:0 auto}'
-+'.sx-esc-bar:before{content:"";position:absolute;left:12.5%;right:12.5%;top:47px;height:2px;background:linear-gradient(90deg,#d4d4d4,#000)}'
++'.sx-esc-t{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#111;margin-bottom:22px!important}'
++'.sx-esc-t b{color:#c8102e;font-weight:700}'
++'.sx-esc-t i{font-style:normal;color:#c8102e;margin-right:6px}'
++'.sx-esc-bar{position:relative;display:flex;max-width:640px;margin:0 auto}'
++'.sx-esc-bar:before{content:"";position:absolute;left:12.5%;right:12.5%;top:33px;height:1px;background:linear-gradient(90deg,#ddd,#111)}'
 +'.sx-esc-st{position:relative;flex:1 1 0;display:flex;flex-direction:column;align-items:center;min-width:0}'
-+'.sx-esc-st b{font-family:"Inter Tight",Montserrat,Arial,sans-serif;font-size:34px;font-weight:700;line-height:1;letter-spacing:-.02em}'
-+'.sx-esc-st b small{font-size:.42em;letter-spacing:.02em;margin-left:3px;vertical-align:.55em}'
-+'.sx-esc-st i{display:block;width:12px;height:12px;border-radius:50%;margin:8px 0 9px;position:relative;z-index:1;box-shadow:0 0 0 4px #fff}'
-+'.sx-esc-st span{font-size:11px;color:#777;line-height:1.3}'
-+'.sx-esc-st span em{display:block;font-style:normal;font-weight:700;font-size:13px;color:#000}'
++'.sx-esc-st b{font-family:"Inter Tight",Montserrat,Arial,sans-serif;font-size:22px;font-weight:700;line-height:1;letter-spacing:-.01em;color:#111}'
++'.sx-esc-st i{display:block;width:9px;height:9px;border-radius:50%;margin:7px 0 8px;position:relative;z-index:1;box-shadow:0 0 0 3px #fff}'
++'.sx-esc-st span{font-size:11px;color:#999;line-height:1.35}.sx-esc-st span em{font-style:normal;font-weight:600;color:#333}'
 +'.sx-esc-st.on b{color:#c8102e}.sx-esc-st.on i{background:#c8102e!important}'
-+'.sx-esc-me{font-size:13px;font-weight:600;margin-top:22px!important}.sx-esc-me:empty{display:none}.sx-esc-me b{color:#c8102e}'
-+'.sx-esc-n{font-size:12px;line-height:1.5;color:#777;margin-top:16px!important}.sx-esc-n b{color:#000}'
-+'@media(max-width:767px){.sx-esc{padding:28px 8px 24px;order:-3}.sx-esc-t{font-size:22px}.sx-esc-s{font-size:12px;margin:6px auto 22px!important;padding:0 8px}'
-+'.sx-esc-st b{font-size:25px}.sx-esc-bar:before{top:38px}.sx-esc-st span{font-size:10px}.sx-esc-st span em{font-size:11.5px}.sx-esc-me{font-size:12px;padding:0 8px}.sx-esc-n{font-size:11px;padding:0 8px}}';
++'.sx-esc-me{font-size:11.5px;font-weight:600;color:#111;margin-top:16px!important}.sx-esc-me:empty{display:none}.sx-esc-me b{color:#c8102e}'
++'.sx-esc-n{font-size:11px;line-height:1.5;color:#888;margin-top:16px!important}'
++'@media(max-width:767px){.sx-esc{padding:26px 10px 22px;order:-3}.sx-esc-t{font-size:10px;letter-spacing:.16em;margin-bottom:18px!important}'
++'.sx-esc-st b{font-size:18px}.sx-esc-bar:before{top:29px}.sx-esc-st span{font-size:10px}.sx-esc-me,.sx-esc-n{font-size:10px;padding:0 6px}}';
 var st=document.createElement('style');st.id='sx-esc-css';st.textContent=css;document.head.appendChild(st);
 var box=document.createElement('section');box.className='sx-esc';
-box.innerHTML='<p class="sx-esc-ey">Promo activa · Descuento automático</p>'
-+'<p class="sx-esc-t">Llevando más, ahorrás más</p>'
-+'<p class="sx-esc-s">Mientras más sumás al carrito, más descuento tenés. Se aplica solo, sin cupón.</p>'
-+'<div class="sx-esc-bar">'+TIERS.map(function(t,i){return '<div class="sx-esc-st" data-min="'+t[0]+'"><b>'+t[1]+'%<small>OFF</small></b><i style="background:'+DOTS[i]+'"></i><span>desde<em>'+$f(t[0])+'</em></span></div>';}).join('')+'</div>'
+box.innerHTML='<p class="sx-esc-t"><i>❄</i><b>Navi Suns</b> · Llevando más, ahorrás más</p>'
++'<div class="sx-esc-bar">'+TIERS.map(function(t,i){return '<div class="sx-esc-st" data-min="'+t[0]+'"><b>'+t[1]+'%</b><i style="background:'+DOTS[i]+'"></i><span>desde<br><em>'+$f(t[0])+'</em></span></div>';}).join('')+'</div>'
 +'<p class="sx-esc-me"></p>'
-+'<p class="sx-esc-n">Se descuenta en el carrito · <b>+10% extra pagando con transferencia</b> · No aplica a packs</p>';
++'<p class="sx-esc-n">Se aplica solo en el carrito · +10% extra pagando con transferencia · No incluye packs</p>';
 function place(){
   var mob=window.matchMedia('(max-width:767px)').matches;
   var ref=(mob&&C.querySelector('.sv-hero'))||C.querySelector('.sv-cats')||C.querySelector('[data-store="home-slider"]');
@@ -195,8 +191,8 @@ function upd(){
   TIERS.forEach(function(t){if(sub>=t[0])cur=t;else if(!nxt)nxt=t;});
   [].forEach.call(box.querySelectorAll('.sx-esc-st'),function(el){el.classList.toggle('on',!!cur&&+el.getAttribute('data-min')===cur[0]);});
   if(!sub){me.innerHTML='';return;}
-  if(!nxt){me.innerHTML='Tu carrito ya tiene el <b>'+cur[1]+'% OFF</b>, el máximo de la promo.';return;}
-  me.innerHTML='Tenés '+$f(sub)+(pk?' que suman a la promo':' en el carrito')+(cur?' (ya con <b>'+cur[1]+'% OFF</b>)':'')+' · Te faltan <b>'+$f(nxt[0]-sub)+'</b> para el <b>'+nxt[1]+'% OFF</b>';
+  if(!nxt){me.innerHTML='Ya tenés el <b>'+cur[1]+'% OFF</b>, el máximo de la promo.';return;}
+  me.innerHTML=(cur?'Ya tenés <b>'+cur[1]+'% OFF</b> · ':'')+'Te faltan <b>'+$f(nxt[0]-sub)+'</b> para el <b>'+nxt[1]+'% OFF</b>';
 }
 place();upd();
 var n=0,iv=setInterval(function(){place();if(++n>40)clearInterval(iv);},250);

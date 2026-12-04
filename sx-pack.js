@@ -244,3 +244,27 @@ function run(){[].forEach.call(document.querySelectorAll('.js-item-product .sx-o
 run();
 var q;new MutationObserver(function(){if(q)return;q=setTimeout(function(){q=0;run();},300);}).observe(document.body,{childList:true,subtree:true});
 })();
+
+/* SUNS · Super Packs compacto: fondo blanco, titulo chico, fotos cuadradas chicas, solo nombre y precio con transferencia */
+(function(){
+if(window.__sxPkMin)return;window.__sxPkMin=1;
+var css='body .sx-pk2{background:#fff;margin:6px 0;padding:24px 0 20px;border-top:1px solid #eee;border-bottom:1px solid #eee}'
++'body .sx-pk2-top{margin:0 0 14px;align-items:center}'
++'body .sx-pk2-eb{font-size:9.5px;letter-spacing:.18em;margin-bottom:4px}body .sx-pk2-eb svg{width:11px;height:11px}'
++'body .sx-pk2-h{font-size:18px;margin:0;letter-spacing:-.2px}'
++'body .sx-pk2-sub,body .sx-pk2-bd,body .sx-pk2-d,body .sx-pk2-pr,body .sx-pk2-b{display:none!important}'
++'body .sx-pk2-row{gap:10px}'
++'body .sx-pk2-c{flex:0 0 42%;background:transparent}body .sx-pk2-c:hover{transform:none;box-shadow:none}'
++'body .sx-pk2-im{aspect-ratio:1/1}'
++'body .sx-pk2-i{padding:8px 0 2px}'
++'body .sx-pk2-k{font-size:9px;letter-spacing:.14em;margin-bottom:2px}'
++'body .sx-pk2-t{font-size:13px;font-weight:600;margin-bottom:3px;line-height:1.25}'
++'body .sx-pk2-tr{margin:0;color:#111;font-size:11px;font-weight:500}body .sx-pk2-tr b{font-size:14px;font-weight:800;color:#000;margin-right:4px}body .sx-pk2-tr span{color:#888;display:inline-block;white-space:nowrap}'
++'body .sx-pk2-o{font-size:13px;margin-top:0}body .sx-pk2-n{font-size:11px;margin:2px 0 0}'
++'@media(max-width:767px){body .sx-pk2-eb{font-size:9px;letter-spacing:.08em;white-space:nowrap}body .sx-pk2-tr span{font-size:10.5px}}'
++'@media(min-width:768px){body .sx-pk2{padding:30px 0 24px}body .sx-pk2-h{font-size:20px}body .sx-pk2-c{flex-basis:calc((100% - 50px)/6)}body .sx-pk2-top{margin-bottom:16px}}';
+var st=document.createElement('style');st.id='sx-pkmin-css';st.textContent=css;document.head.appendChild(st);
+function fix(){[].forEach.call(document.querySelectorAll('.sx-pk2-tr'),function(e){if(e.querySelector('b'))return;var m=e.textContent.trim().match(/^(\$\s?[\d.]+)\s*(.*)$/);if(!m)return;e.innerHTML='<b>'+m[1]+'</b><span>'+m[2].replace(/\s*\/\s*efectivo/i,'')+'</span>';});}
+fix();
+var q;new MutationObserver(function(){if(q)return;q=setTimeout(function(){q=0;fix();},300);}).observe(document.body,{childList:true,subtree:true});
+})();

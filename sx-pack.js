@@ -232,15 +232,15 @@ all();
 var q;new MutationObserver(function(){if(q)return;q=setTimeout(function(){q=0;all();},250);}).observe(document.body,{childList:true,subtree:true});
 })();
 
-/* SUNS · Tarjetas: productos con precio promocional -> un solo cartel negro "EN DESCUENTO -X%" (reemplaza NEW y el % OFF rojo) */
+/* SUNS · Tarjetas: productos con precio promocional -> un solo cartel negro "EN DESCUENTO -X%" (reemplaza NEW, el % OFF rojo y los carteles de la app: un solo cartel por tarjeta) */
 (function(){
 if(window.__sxDisc)return;window.__sxDisc=1;
-var css='.js-item-product.sx-disc .sx-new-wrap{display:none!important}'
+var css='.js-item-product.sx-disc .sx-new-wrap,.js-item-product.sx-disc .js-nubesdk-slot:has(.nube-text),.js-item-product.sx-disc .sx-hide{display:none!important}'
 +'.js-item-product .sx-off.sx-offb{background:#000!important;color:#fff!important;font:700 9.5px/1 Montserrat,Arial,sans-serif!important;letter-spacing:.12em!important;text-transform:uppercase;padding:5px 8px 4px!important;border-radius:2px!important;white-space:nowrap}'
 +'.js-item-product .sx-off.sx-offb b{font-weight:800;letter-spacing:.04em;margin-left:5px;padding-left:6px;border-left:1px solid rgba(255,255,255,.35)}'
 +'@media(max-width:767px){.js-item-product .sx-off.sx-offb{font-size:8.5px!important;padding:4px 6px 3px!important;letter-spacing:.1em!important}.js-item-product .sx-off.sx-offb b{margin-left:4px;padding-left:5px}}';
 var st=document.createElement('style');st.id='sx-disc-css';st.textContent=css;document.head.appendChild(st);
-function run(){[].forEach.call(document.querySelectorAll('.js-item-product .sx-off'),function(o){if(o.classList.contains('sx-offb'))return;var m=o.textContent.match(/(\d+)/);if(!m)return;o.innerHTML='En descuento<b>-'+m[1]+'%</b>';o.classList.add('sx-offb');var c=o.closest('.js-item-product');if(c)c.classList.add('sx-disc');});}
+function run(){[].forEach.call(document.querySelectorAll('.js-item-product .sx-off'),function(o){if(o.classList.contains('sx-offb'))return;var m=o.textContent.match(/(\d+)/);if(!m)return;o.innerHTML='En descuento<b>-'+m[1]+'%</b>';o.classList.add('sx-offb');var c=o.closest('.js-item-product');if(c)c.classList.add('sx-disc');});[].forEach.call(document.querySelectorAll('.js-item-product.sx-disc .nube-text'),function(t){var sl=t.closest('.js-nubesdk-slot');if(sl&&!sl.classList.contains('sx-hide'))sl.classList.add('sx-hide');});[].forEach.call(document.querySelectorAll('.js-item-product.sx-disc'),function(c){var w=c.querySelector('.product-item-image-container'),o=w&&w.querySelector('.sx-off');if(!o)return;var r=w.getBoundingClientRect();var busy=[].some.call(w.querySelectorAll('span,div'),function(e){if(e===o||o.contains(e)||e.children.length||!e.textContent.trim())return 0;var b=e.getBoundingClientRect();return b.width>0&&b.top-r.top<24&&b.left-r.left<40;});o.classList.toggle('sx-off2',busy);});}
 run();
 var q;new MutationObserver(function(){if(q)return;q=setTimeout(function(){q=0;run();},300);}).observe(document.body,{childList:true,subtree:true});
 })();

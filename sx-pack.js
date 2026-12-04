@@ -151,7 +151,7 @@ var q;new MutationObserver(function(){if(q)return;q=setTimeout(function(){q=0;of
 /* SUNS · Inicio: escalera de descuentos bien visible (compu: abajo de categorias · celular: abajo del banner) */
 (function(){
 var C=document.querySelector('.js-home-sections-container');if(!C||document.querySelector('.sx-esc'))return;
-var TIERS=[[75000,5],[99500,10],[149500,15],[249500,20]];
+var TIERS=[[82500,5],[109500,10],[164500,15],[274500,20]];
 var DOTS=['#c4c4c4','#8f8f8f','#4d4d4d','#000'];
 function $f(n){return '$'+String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
 function cartSub(){try{return (LS.cart&&LS.cart.subtotal||0)/100;}catch(e){return 0;}}

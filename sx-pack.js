@@ -274,7 +274,7 @@ var q;new MutationObserver(function(){if(q)return;q=setTimeout(function(){q=0;fi
 if(window.sxEta)return;window.sxEta=1;
 /* Dias SIN entrega en moto: NO_DIAS = dias de la semana (0=domingo) y NO_FECHAS = feriados (AAAA-MM-DD). Si mañana no hay entrega, en vez del contador se muestra el dia que llega. */
 var NO_DIAS=[0];
-var NO_FECHAS=['2026-12-07','2026-12-08','2026-12-25','2027-01-01'];
+var NO_FECHAS=['2026-12-07','2026-12-25','2027-01-01'];
 var ZONA='CABA y GBA',ZCORTA='CABA/GBA';
 var DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
 function p2(n){return (n<10?'0':'')+n;}

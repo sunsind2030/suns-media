@@ -269,7 +269,7 @@ fix();
 var q;new MutationObserver(function(){if(q)return;q=setTimeout(function(){q=0;fix();},300);}).observe(document.body,{childList:true,subtree:true});
 })();
 
-/* SUNS · Contador "comprando hoy antes de las 23:59 te llega mañana": barra roja fija arriba en todas las paginas + caja en producto (abajo del precio) + caja en carrito. Reemplaza a la vista el cartel chico .suns-envio (app timer-envio-suns), que queda oculto. */
+/* SUNS · Contador "comprando hoy antes de las 23:59 te llega mañana": barra roja fija arriba en todas las paginas + caja negra en producto (abajo del precio) + caja negra en carrito. Reemplaza a la vista el cartel chico .suns-envio (app timer-envio-suns), que queda oculto. */
 (function(){
 if(window.sxEta)return;window.sxEta=1;
 /* Dias SIN entrega en moto: NO_DIAS = dias de la semana (0=domingo) y NO_FECHAS = feriados (AAAA-MM-DD). Si mañana no hay entrega, en vez del contador se muestra el dia que llega. */
@@ -300,39 +300,50 @@ var css='.suns-envio{display:none!important}'
 +'.sx-eta-c{display:inline-flex;align-items:center;gap:3px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}'
 +'.sx-eta-c u{text-decoration:none;display:inline-block;min-width:24px;padding:3px 0;border-radius:3px;background:#fff;color:#c8102e;text-align:center;font-size:13px;line-height:1}'
 +'.sx-eta-c i{font-style:normal;opacity:.85}'
-+'.sx-eta-pp{display:flex;gap:12px;align-items:center;margin:4px 0 18px;padding:12px 14px;border:1px solid #111;border-left:4px solid #c8102e;background:#fff;color:#111;font-family:inherit;text-align:left}'
-+'.sx-eta-pp>svg{flex:0 0 auto;color:#c8102e;width:22px;height:22px}'
++'.sx-eta-pp{margin:4px 0 18px;padding:14px 16px 12px;background:#111;color:#fff;font-family:inherit;text-align:left;border-radius:0}'
++'.sx-eta-row{display:flex;align-items:center;justify-content:space-between;gap:12px}'
 +'.sx-eta-pt{flex:1 1 auto;min-width:0}'
-+'.sx-eta-pp p{margin:0;line-height:1.35}'
-+'.sx-eta-pp .sx-eta-p1{font-size:14px;font-weight:600}.sx-eta-pp .sx-eta-p1 b{color:#c8102e;text-transform:uppercase;letter-spacing:.02em}'
-+'.sx-eta-pp .sx-eta-p2{font-size:12px;color:#666;margin-top:3px}'
-+'.sx-eta-pc{flex:0 0 auto;text-align:right}.sx-eta-pc small{display:block;font-size:10px;color:#777;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}'
-+'.sx-eta-pc .sx-eta-c{color:#111}.sx-eta-pc .sx-eta-c u{background:#111;color:#fff;min-width:26px;padding:4px 0;font-size:14px}'
++'.sx-eta-pp p{margin:0}'
++'.sx-eta-k{display:flex;align-items:center;gap:8px;font-size:10px;line-height:1.2;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#9b9b9b;margin-bottom:9px!important;white-space:nowrap}'
++'.sx-eta-dot{flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:#e0112b;box-shadow:0 0 0 0 rgba(224,17,43,.6);animation:sxEtaPulse 1.8s infinite}'
++'@keyframes sxEtaPulse{0%{box-shadow:0 0 0 0 rgba(224,17,43,.55)}70%{box-shadow:0 0 0 6px rgba(224,17,43,0)}100%{box-shadow:0 0 0 0 rgba(224,17,43,0)}}'
++'@media(prefers-reduced-motion:reduce){.sx-eta-dot{animation:none}}'
++'.sx-eta-pp .sx-eta-p1{font-size:16px;line-height:1.2;font-weight:600;color:#fff;text-wrap:balance}'
++'.sx-eta-pp .sx-eta-p1 b{font-weight:700}'
++'.sx-eta-pp .sx-eta-p2{font-size:12px;line-height:1.3;color:#b5b5b5;margin-top:4px!important}'
++'.sx-eta-pc{flex:0 0 auto}'
++'.sx-eta-pp .sx-eta-c{display:flex;align-items:flex-start;gap:3px;color:#fff;font-weight:600}'
++'.sx-eta-pp .sx-eta-c>span{display:flex;flex-direction:column;align-items:center}'
++'.sx-eta-pp .sx-eta-c u{background:none;color:#fff;min-width:0;width:auto;padding:0;border-radius:0;font-size:22px;line-height:1;font-weight:600;letter-spacing:0;font-variant-numeric:tabular-nums}'
++'.sx-eta-pp .sx-eta-c small{display:block;margin-top:5px;font-size:9px;line-height:1;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#8a8a8a}'
++'.sx-eta-pp .sx-eta-c i{font-style:normal;font-size:18px;line-height:1.1;color:#555;opacity:1}'
++'.sx-eta-ft{margin-top:12px!important;padding-top:10px;border-top:1px solid #2b2b2b;font-size:11px;line-height:1.3;color:#9b9b9b;letter-spacing:.02em}'
 +'.sx-eta-cart{margin:0 0 14px}'
 +'@media(max-width:767px){.sx-eta-in{gap:8px;min-height:32px;padding:4px 6px;font-size:10.5px;letter-spacing:0}.sx-eta-d{display:none}.sx-eta-m{display:inline}'
 +'.sx-eta-t{gap:5px}.sx-eta-t svg{width:13px;height:13px}.sx-eta-c u{min-width:19px;font-size:11.5px;padding:3px 0}'
-+'.sx-eta-pp{padding:11px 12px;gap:10px}.sx-eta-pp>svg{width:18px;height:18px}.sx-eta-pp .sx-eta-p1{font-size:13px}.sx-eta-pp .sx-eta-p2{font-size:11px}'
-+'.sx-eta-pc .sx-eta-c u{min-width:22px;font-size:12.5px}}';
++'.sx-eta-pp{padding:13px 14px 11px}.sx-eta-row{gap:10px}.sx-eta-pp .sx-eta-p1{font-size:15px}.sx-eta-pp .sx-eta-p2{font-size:11.5px}'
++'.sx-eta-pp .sx-eta-c u{font-size:21px}.sx-eta-pp .sx-eta-c i{font-size:17px}}';
 var st=document.createElement('style');st.id='sx-eta-css';st.textContent=css;document.head.appendChild(st);
 var bar=document.createElement('div');bar.className='sx-eta';bar.setAttribute('role','note');
 var pp=document.createElement('div');pp.className='sx-eta-pp';
 var ct=document.createElement('div');ct.className='sx-eta-pp sx-eta-cart';
 var lastKey='';
-function caja(t1,t2,reloj){return ICO+'<div class="sx-eta-pt"><p class="sx-eta-p1">'+t1+'</p><p class="sx-eta-p2">'+t2+'</p></div>'+(reloj?'<div class="sx-eta-pc"><small>Te quedan</small>'+CLK+'</div>':'');}
+var CLK2='<span class="sx-eta-c"><span><u data-k="h"></u><small>hs</small></span><i>:</i><span><u data-k="m"></u><small>min</small></span><i>:</i><span><u data-k="s"></u><small>seg</small></span></span>';
+function caja(t1,t2,t3,reloj){return '<p class="sx-eta-k"><span class="sx-eta-dot"></span>Envío en moto · '+ZONA+'</p><div class="sx-eta-row"><div class="sx-eta-pt"><p class="sx-eta-p1">'+t1+'</p><p class="sx-eta-p2">'+t2+'</p></div>'+(reloj?'<div class="sx-eta-pc">'+CLK2+'</div>':'')+'</div><p class="sx-eta-ft">'+t3+'</p>';}
 function render(){
   var c=calc(),key=c.cuenta+'|'+c.dia;
   if(key!==lastKey){
     lastKey=key;
     if(c.cuenta){
-      var t2='Envío en moto a '+ZONA+' · Por Correo Argentino se despacha mañana';
+      var t2='Por Correo Argentino se despacha mañana';
       bar.innerHTML='<div class="sx-eta-in"><span class="sx-eta-t">'+ICO+'<span class="sx-eta-d">Comprá hoy antes de las 23:59 y te llega <b>mañana '+c.dia+'</b><em> · Envío en moto '+ZONA+'</em></span><span class="sx-eta-m">Comprá hoy y te llega <b>mañana</b><em> · '+ZCORTA+'</em></span></span>'+CLK+'</div>';
-      pp.innerHTML=caja('Comprá hoy antes de las 23:59 y te llega <b>mañana '+c.dia+'</b>',t2,1);
-      ct.innerHTML=caja('Terminá tu compra antes de las 23:59 y te llega <b>mañana '+c.dia+'</b>',t2,1);
+      pp.innerHTML=caja('Llega <b>mañana, '+c.dia+'</b>','Comprando antes de las 23:59',t2,1);
+      ct.innerHTML=caja('Llega <b>mañana, '+c.dia+'</b>','Terminando la compra antes de las 23:59',t2,1);
     }else{
-      var t3='Envío en moto a '+ZONA+' · Por Correo Argentino se despacha el '+c.dia;
+      var t3='Por Correo Argentino se despacha el '+c.dia;
       bar.innerHTML='<div class="sx-eta-in"><span class="sx-eta-t">'+ICO+'<span class="sx-eta-d">Envío en moto '+ZONA+' · Comprando hoy te llega el <b>'+c.dia+'</b></span><span class="sx-eta-m">Moto '+ZCORTA+' · Te llega el <b>'+c.dia+'</b></span></span></div>';
-      pp.innerHTML=caja('Comprando hoy te llega el <b>'+c.dia+'</b>',t3,0);
-      ct.innerHTML=caja('Terminando tu compra hoy te llega el <b>'+c.dia+'</b>',t3,0);
+      pp.innerHTML=caja('Llega el <b>'+c.dia+'</b>','Comprando hoy',t3,0);
+      ct.innerHTML=caja('Llega el <b>'+c.dia+'</b>','Terminando la compra hoy',t3,0);
     }
   }
   if(c.cuenta){

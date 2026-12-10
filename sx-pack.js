@@ -420,3 +420,46 @@ function run(){[].forEach.call(document.querySelectorAll('section.sv-new .js-ite
 var n=0;(function t(){run();if(++n<40)setTimeout(t,300);})();
 var q;new MutationObserver(function(){if(q)return;q=setTimeout(function(){q=0;run();},300);}).observe(B,{childList:true,subtree:true});
 })();
+
+/* SUNS · Navidad: "Llega antes de Navidad · comprando hoy, sí o sí" en la barra negra de arriba (primer mensaje, en lugar del de moto que ya esta en la barra roja), abajo de la caja negra de entrega del producto y arriba de la del carrito. Se ve hasta el 16/12 a las 23:59 (hora Argentina) y despues se va solo */
+(function(){
+if(window.__sxXmas)return;window.__sxXmas=1;
+var FIN=Date.UTC(2026,11,17,3,0,0);
+if(Date.now()>=FIN)return;
+var GIFT='<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/>';
+var css='.sx-xm{display:flex;align-items:center;gap:12px;margin:4px 0 18px;padding:11px 16px;background:#fff;border:1px solid #111;color:#111;font-family:inherit;text-align:left}'
++'.sx-xm.sx-xm-at{margin-top:-18px;border-top:0}'
++'.sx-xm.sx-xm-c{margin:0;border-bottom:0}'
++'.sx-xm svg{flex:0 0 auto;width:20px;height:20px;fill:none;stroke:#c8102e;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}'
++'.sx-xm p{margin:0}'
++'.sx-xm .sx-xm-1{font-size:11px;line-height:1.2;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#111}'
++'.sx-xm .sx-xm-2{margin-top:3px;font-size:12px;line-height:1.3;color:#555}'
++'@media(max-width:767px){.sx-xm{padding:10px 14px;gap:10px}.sx-xm .sx-xm-1{font-size:10.5px}.sx-xm .sx-xm-2{font-size:11.5px}}';
+var st=document.createElement('style');st.id='sx-xm-css';st.textContent=css;document.head.appendChild(st);
+function caja(extra){var d=document.createElement('div');d.className='sx-xm'+(extra||'');d.setAttribute('role','note');d.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+GIFT+'</svg><div><p class="sx-xm-1">Llega antes de Navidad</p><p class="sx-xm-2">Comprando hoy, te llega sí o sí antes del 24/12.</p></div>';return d;}
+var pp=caja(''),ct=caja(' sx-xm-c'),orig=null;
+function after(box,el){if(box.nextElementSibling!==el)box.parentNode.insertBefore(el,box.nextSibling);el.classList.add('sx-xm-at');}
+function barra(fin){
+  var box=document.querySelector('.js-adbar .sx-ad');if(!box)return;
+  var s=[].filter.call(box.children,function(k){return k.classList.contains('sx-ad-s');});if(s.length<2)return;
+  if(fin){if(orig&&s[0].getAttribute('data-sx-xm')){s.forEach(function(k,i){if(orig[i]!=null)k.innerHTML=orig[i];k.removeAttribute('data-sx-xm');});}return;}
+  if(s[0].getAttribute('data-sx-xm'))return;
+  var mi=-1;s.forEach(function(k,i){if(mi<0&&/moto/i.test(k.textContent))mi=i;});if(mi<0)return;
+  orig=s.map(function(k){return k.innerHTML;});
+  if(mi>0)s[mi].innerHTML=orig[0];
+  s[0].innerHTML='<svg viewBox="0 0 24 24">'+GIFT+'</svg><b>Llega antes de Navidad</b><span>comprando hoy, sí o sí</span>';
+  s[0].setAttribute('data-sx-xm','1');
+}
+function place(){
+  if(Date.now()>=FIN){[pp,ct].forEach(function(e){if(e.parentNode)e.parentNode.removeChild(e);});barra(1);clearInterval(iv);return;}
+  barra(0);
+  /* producto: pegado abajo de la caja negra de entrega; si no esta, abajo del precio */
+  var bx=document.querySelector('.sx-eta-pp:not(.sx-eta-cart)');
+  if(bx&&bx.parentNode)after(bx,pp);
+  else{var pc=document.querySelector('#single-product .js-price-container');if(pc&&pc.parentNode&&pc.nextElementSibling!==pp){pp.classList.remove('sx-xm-at');pc.parentNode.insertBefore(pp,pc.nextSibling);}}
+  /* carrito: pegado arriba de la caja negra del carrito (abajo va el boton de finalizar compra) */
+  var cb=document.querySelector('.sx-eta-cart');
+  if(cb&&cb.parentNode){if(cb.previousElementSibling!==ct)cb.parentNode.insertBefore(ct,cb);}else if(ct.parentNode)ct.parentNode.removeChild(ct);
+}
+var iv=setInterval(place,1000);place();
+})();

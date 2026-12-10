@@ -408,3 +408,15 @@ function run(){
 var n=0;(function t(){run();if(++n<40)setTimeout(t,300);})();
 var q;new MutationObserver(function(){if(q)return;q=setTimeout(function(){q=0;run();},300);}).observe(B,{childList:true,subtree:true});
 })();
+
+/* SUNS · Home "Ofertas": productos que no van en esa seccion (Baggy Jean Joao). Para sacar otro, sumar el comienzo de su link a OUT */
+(function(){
+if(window.__sxOut)return;window.__sxOut=1;
+var B=document.body;if(!B||!B.classList.contains('template-home'))return;
+var OUT=['baggy-jean-joao'];
+var st=document.createElement('style');st.id='sx-out-css';st.textContent=OUT.map(function(p){return 'section.sv-new .js-item-product:has(a[href*="/productos/'+p+'"])';}).join(',')+'{display:none!important}';document.head.appendChild(st);
+function key(c){var a=c.querySelector('a[href*="/productos/"]');if(!a)return '';var m=a.getAttribute('href').match(/\/productos\/([^\/?#]+)/);return m?m[1]:'';}
+function run(){[].forEach.call(document.querySelectorAll('section.sv-new .js-item-product'),function(c){var k=key(c);if(OUT.some(function(p){return k.indexOf(p)===0;}))c.remove();});}
+var n=0;(function t(){run();if(++n<40)setTimeout(t,300);})();
+var q;new MutationObserver(function(){if(q)return;q=setTimeout(function(){q=0;run();},300);}).observe(B,{childList:true,subtree:true});
+})();

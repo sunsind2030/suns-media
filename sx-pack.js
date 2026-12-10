@@ -379,27 +379,31 @@ var css='.sv-nw .js-item-product.sx-pin .sx-off{display:none!important}'
 +'.sv-nw .js-item-product.sx-pin .sx-new-wrap{display:block!important}';
 var st=document.createElement('style');st.id='sx-pin-css';st.textContent=css;document.head.appendChild(st);
 function key(c){var a=c.querySelector('a[href*="/productos/"]');if(!a)return '';var m=a.getAttribute('href').match(/\/productos\/([^\/?#]+)/);return m?m[1]:'';}
-function isPin(c,p){return key(c).indexOf(p)===0;}
-function tag(c){c.classList.add('sx-pin');var w=c.querySelector('.js-product-item-image-container-private')||c.querySelector('.product-item-image-container');if(w&&!w.querySelector('.sx-new-wrap')){var d=document.createElement('div');d.className='sx-new-wrap';d.innerHTML='<span class="sx-new-tag">NEW</span>';w.appendChild(d);}}
+function pinOf(c){var k=key(c);for(var i=0;i<PIN.length;i++)if(k.indexOf(PIN[i])===0)return PIN[i];return '';}
+function tag(c){c.classList.add('sx-pin');var w=c.querySelector('.js-product-item-image-container-private')||c.querySelector('.product-item-image-container');if(w&&!w.querySelector('.sx-new-wrap')){var d=document.createElement('div');d.className='sx-new-wrap';d.innerHTML='<span class="sx-new-tag">NEW</span>';w.appendChild(d);}return c;}
 var cache={},busy={};
 function find(p){
   if(cache[p])return cache[p].cloneNode(true);
   var all=document.querySelectorAll('.js-item-product');
-  for(var i=0;i<all.length;i++){if(!all[i].closest('.sv-nw')&&isPin(all[i],p))return all[i].cloneNode(true);}
-  if(!busy[p]){busy[p]=1;fetch('/productos/',{credentials:'same-origin'}).then(function(r){return r.text();}).then(function(h){var doc=new DOMParser().parseFromString(h,'text/html');var it=doc.querySelectorAll('.js-item-product');for(var i=0;i<it.length;i++){if(isPin(it[i],p)){cache[p]=document.importNode(it[i],true);run();return;}}}).catch(function(){});}
+  for(var i=0;i<all.length;i++){if(!all[i].closest('.sv-nw')&&pinOf(all[i])===p)return all[i].cloneNode(true);}
+  if(!busy[p]){busy[p]=1;fetch('/productos/',{credentials:'same-origin'}).then(function(r){return r.text();}).then(function(h){var doc=new DOMParser().parseFromString(h,'text/html');var it=doc.querySelectorAll('.js-item-product');for(var i=0;i<it.length;i++){if(pinOf(it[i])===p){cache[p]=document.importNode(it[i],true);run();return;}}}).catch(function(){});}
   return null;
 }
 function run(){
-  var g=document.querySelector('.sv-nw .sv-new-grid');if(!g||!g.children.length)return;
-  var want=[];
-  PIN.forEach(function(p){
-    var have=null;
-    [].slice.call(g.children).forEach(function(c){if(c.classList.contains('js-item-product')&&isPin(c,p)){if(!have)have=c;else c.remove();}});
-    if(!have)have=find(p);
-    if(have){tag(have);want.push(have);}
-  });
-  var ok=want.every(function(c,i){return g.children[i]===c;});
-  if(!ok)for(var i=want.length-1;i>=0;i--)g.insertBefore(want[i],g.firstChild);
+  var g=document.querySelector('.sv-nw .sv-new-grid');if(!g)return;
+  var kids=[].filter.call(g.children,function(c){return c.classList.contains('js-item-product');});
+  var rest=kids.filter(function(c){return !pinOf(c);});if(!rest.length)return;
+  /* el carrusel repite la lista dos veces para girar sin fin: el fijado va al principio de cada vuelta */
+  var h=rest.length/2,loop=rest.length>=4&&rest.length%2===0;
+  for(var i=0;loop&&i<h;i++)if(key(rest[i])!==key(rest[i+h]))loop=false;
+  var starts=loop?[rest[0],rest[h]]:[rest[0]];
+  var src={},ps=[];
+  PIN.forEach(function(p){var c=null;for(var j=0;j<kids.length;j++)if(pinOf(kids[j])===p){c=kids[j];break;}if(!c)c=find(p);if(c){src[p]=c;ps.push(p);}});
+  if(!ps.length)return;
+  var ok=kids.length===rest.length+ps.length*starts.length&&starts.every(function(s){var e=s;for(var i=ps.length-1;i>=0;i--){e=e.previousElementSibling;if(!e||pinOf(e)!==ps[i])return false;}return true;});
+  if(ok)return;
+  kids.forEach(function(c){if(pinOf(c))c.remove();});
+  starts.forEach(function(s,si){ps.forEach(function(p){g.insertBefore(tag(si?src[p].cloneNode(true):src[p]),s);});});
 }
 var n=0;(function t(){run();if(++n<40)setTimeout(t,300);})();
 var q;new MutationObserver(function(){if(q)return;q=setTimeout(function(){q=0;run();},300);}).observe(B,{childList:true,subtree:true});

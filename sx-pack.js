@@ -421,7 +421,7 @@ var n=0;(function t(){run();if(++n<40)setTimeout(t,300);})();
 var q;new MutationObserver(function(){if(q)return;q=setTimeout(function(){q=0;run();},300);}).observe(B,{childList:true,subtree:true});
 })();
 
-/* SUNS · Navidad: "Llega antes de Navidad · comprando hoy, sí o sí" en la barra negra de arriba (primer mensaje, en lugar del de moto que ya esta en la barra roja), abajo de la caja negra de entrega del producto y arriba de la del carrito. Se ve hasta el 16/12 a las 23:59 (hora Argentina) y despues se va solo */
+/* SUNS · Navidad: "Llega antes de Navidad · a todo el país" en la barra negra de arriba (primer mensaje, en lugar del de moto que ya esta en la barra roja), y "Envíos a todo el país. Comprando hoy, te llega sí o sí antes del 24/12" abajo de la caja negra de entrega del producto y arriba de la del carrito. Se ve hasta el 16/12 a las 23:59 (hora Argentina) y despues se va solo */
 (function(){
 if(window.__sxXmas)return;window.__sxXmas=1;
 var FIN=Date.UTC(2026,11,17,3,0,0);
@@ -433,10 +433,11 @@ var css='.sx-xm{display:flex;align-items:center;gap:12px;margin:4px 0 18px;paddi
 +'.sx-xm svg{flex:0 0 auto;width:20px;height:20px;fill:none;stroke:#c8102e;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}'
 +'.sx-xm p{margin:0}'
 +'.sx-xm .sx-xm-1{font-size:11px;line-height:1.2;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#111}'
-+'.sx-xm .sx-xm-2{margin-top:3px;font-size:12px;line-height:1.3;color:#555}'
++'.sx-xm .sx-xm-2{margin-top:3px;font-size:12px;line-height:1.3;color:#555;text-wrap:pretty}'
++'.sx-xm .sx-xm-2 b{font-weight:600;color:#111}'
 +'@media(max-width:767px){.sx-xm{padding:10px 14px;gap:10px}.sx-xm .sx-xm-1{font-size:10.5px}.sx-xm .sx-xm-2{font-size:11.5px}}';
 var st=document.createElement('style');st.id='sx-xm-css';st.textContent=css;document.head.appendChild(st);
-function caja(extra){var d=document.createElement('div');d.className='sx-xm'+(extra||'');d.setAttribute('role','note');d.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+GIFT+'</svg><div><p class="sx-xm-1">Llega antes de Navidad</p><p class="sx-xm-2">Comprando hoy, te llega sí o sí antes del 24/12.</p></div>';return d;}
+function caja(extra){var d=document.createElement('div');d.className='sx-xm'+(extra||'');d.setAttribute('role','note');d.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+GIFT+'</svg><div><p class="sx-xm-1">Llega antes de Navidad</p><p class="sx-xm-2"><b>Envíos a todo el país.</b> Comprando hoy, te llega sí\u00a0o\u00a0sí antes del\u00a024/12.</p></div>';return d;}
 var pp=caja(''),ct=caja(' sx-xm-c'),orig=null;
 function after(box,el){if(box.nextElementSibling!==el)box.parentNode.insertBefore(el,box.nextSibling);el.classList.add('sx-xm-at');}
 function barra(fin){
@@ -447,7 +448,7 @@ function barra(fin){
   var mi=-1;s.forEach(function(k,i){if(mi<0&&/moto/i.test(k.textContent))mi=i;});if(mi<0)return;
   orig=s.map(function(k){return k.innerHTML;});
   if(mi>0)s[mi].innerHTML=orig[0];
-  s[0].innerHTML='<svg viewBox="0 0 24 24">'+GIFT+'</svg><b>Llega antes de Navidad</b><span>comprando hoy, sí o sí</span>';
+  s[0].innerHTML='<svg viewBox="0 0 24 24">'+GIFT+'</svg><b>Llega antes de Navidad</b><span>a todo el país</span>';
   s[0].setAttribute('data-sx-xm','1');
 }
 function place(){

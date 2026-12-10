@@ -369,3 +369,38 @@ function place(){
 render();place();
 setInterval(function(){render();place();},1000);
 })();
+
+/* SUNS · Home "New in": productos fijados primero (Baggy Jean Joao), siempre con cartel NEW. Para fijar otro, sumar el comienzo de su link a PIN */
+(function(){
+if(window.__sxPin)return;window.__sxPin=1;
+var B=document.body;if(!B||!B.classList.contains('template-home'))return;
+var PIN=['baggy-jean-joao'];
+var css='.sv-nw .js-item-product.sx-pin .sx-off{display:none!important}'
++'.sv-nw .js-item-product.sx-pin .sx-new-wrap{display:block!important}';
+var st=document.createElement('style');st.id='sx-pin-css';st.textContent=css;document.head.appendChild(st);
+function key(c){var a=c.querySelector('a[href*="/productos/"]');if(!a)return '';var m=a.getAttribute('href').match(/\/productos\/([^\/?#]+)/);return m?m[1]:'';}
+function isPin(c,p){return key(c).indexOf(p)===0;}
+function tag(c){c.classList.add('sx-pin');var w=c.querySelector('.js-product-item-image-container-private')||c.querySelector('.product-item-image-container');if(w&&!w.querySelector('.sx-new-wrap')){var d=document.createElement('div');d.className='sx-new-wrap';d.innerHTML='<span class="sx-new-tag">NEW</span>';w.appendChild(d);}}
+var cache={},busy={};
+function find(p){
+  if(cache[p])return cache[p].cloneNode(true);
+  var all=document.querySelectorAll('.js-item-product');
+  for(var i=0;i<all.length;i++){if(!all[i].closest('.sv-nw')&&isPin(all[i],p))return all[i].cloneNode(true);}
+  if(!busy[p]){busy[p]=1;fetch('/productos/',{credentials:'same-origin'}).then(function(r){return r.text();}).then(function(h){var doc=new DOMParser().parseFromString(h,'text/html');var it=doc.querySelectorAll('.js-item-product');for(var i=0;i<it.length;i++){if(isPin(it[i],p)){cache[p]=document.importNode(it[i],true);run();return;}}}).catch(function(){});}
+  return null;
+}
+function run(){
+  var g=document.querySelector('.sv-nw .sv-new-grid');if(!g||!g.children.length)return;
+  var want=[];
+  PIN.forEach(function(p){
+    var have=null;
+    [].slice.call(g.children).forEach(function(c){if(c.classList.contains('js-item-product')&&isPin(c,p)){if(!have)have=c;else c.remove();}});
+    if(!have)have=find(p);
+    if(have){tag(have);want.push(have);}
+  });
+  var ok=want.every(function(c,i){return g.children[i]===c;});
+  if(!ok)for(var i=want.length-1;i>=0;i--)g.insertBefore(want[i],g.firstChild);
+}
+var n=0;(function t(){run();if(++n<40)setTimeout(t,300);})();
+var q;new MutationObserver(function(){if(q)return;q=setTimeout(function(){q=0;run();},300);}).observe(B,{childList:true,subtree:true});
+})();

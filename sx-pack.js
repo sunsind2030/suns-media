@@ -465,9 +465,9 @@ function place(){
 var iv=setInterval(place,1000);place();
 })();
 
-/* SUNS · Envios: la sucursal de Correo de Envio Nube (Tiendanube la llama "Punto de retiro") se muestra como "Correo Argentino sucursal" en el carrito y en el calculador de envio */
+/* SUNS · Envios: la sucursal de Correo de Envio Nube (Tiendanube la llama "Punto de retiro") se muestra como "Correo Argentino Envío a Sucursal" en el carrito y en el calculador de envio */
 (function(){
-var TO='Correo Argentino sucursal';
+var TO='Correo Argentino Envío a Sucursal';
 var SEL='[id*="shipping"],[class*="shipping"],[class*="fulfillment"]';
 function fix(root){
   if(!root||root.nodeType!==1)return;

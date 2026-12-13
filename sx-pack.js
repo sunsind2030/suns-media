@@ -464,3 +464,27 @@ function place(){
 }
 var iv=setInterval(place,1000);place();
 })();
+
+/* SUNS · Envios: la sucursal de Correo de Envio Nube (Tiendanube la llama "Punto de retiro") se muestra como "Correo Argentino sucursal" en el carrito y en el calculador de envio */
+(function(){
+var TO='Correo Argentino sucursal';
+var SEL='[id*="shipping"],[class*="shipping"],[class*="fulfillment"]';
+function fix(root){
+  if(!root||root.nodeType!==1)return;
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,l=[];
+  while((n=w.nextNode())){if(/^\s*Punto de retiro\s*$/i.test(n.nodeValue))l.push(n);}
+  for(var i=0;i<l.length;i++){l[i].nodeValue=l[i].nodeValue.replace(/Punto de retiro/i,TO);}
+}
+function start(){
+  fix(document.body);
+  new MutationObserver(function(ms){
+    var seen=[];
+    for(var i=0;i<ms.length;i++){
+      var t=ms[i].target;if(!t||t.nodeType!==1)continue;
+      var c=t.closest(SEL)||(t.querySelector&&t.querySelector(SEL)?t:null);
+      if(c&&seen.indexOf(c)<0){seen.push(c);fix(c);}
+    }
+  }).observe(document.body,{childList:true,subtree:true});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();

@@ -294,14 +294,15 @@ function calc(){
   return {esp:e,cuenta:nx.getTime()===man.getTime()&&s>0,dia:DIAS[nx.getUTCDay()]+' '+nx.getUTCDate(),h:Math.floor(s/3600),m:Math.floor(s%3600/60),s:s%60};
 }
 var ICO='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6M12 2v3"/></svg>';
-var CLK='<span class="sx-eta-c"><u data-k="h"></u><i>:</i><u data-k="m"></u><i>:</i><u data-k="s"></u></span>';
+/* sin reloj (pedido 23/12). La marca vacia .sx-eta-c tiene que quedar: el diseño de Tiendanube oculta los carteles que no la tienen */
+var CLK='<span class="sx-eta-c" style="display:none"></span>';
 var css='.suns-envio{display:none!important}'
 +'.sx-eta{background:#c8102e;color:#fff;font-family:inherit;position:relative;z-index:2}'
 +'.sx-eta-in{display:flex;align-items:center;justify-content:center;gap:14px;min-height:34px;padding:5px 12px;font-size:12px;line-height:1.25;letter-spacing:.02em;text-align:left}'
 +'.sx-eta-t{display:flex;align-items:center;gap:7px}.sx-eta-t svg{flex:0 0 auto}'
 +'.sx-eta-t b{font-weight:700;text-transform:uppercase;letter-spacing:.04em}'
 +'.sx-eta-t em{font-style:normal;opacity:.8}'
-+'.sx-eta-m{display:none}'
++'.sx-eta-m{display:none;text-align:center;line-height:1.4}'
 +'.sx-eta-c{display:inline-flex;align-items:center;gap:3px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}'
 +'.sx-eta-c u{text-decoration:none;display:inline-block;min-width:24px;padding:3px 0;border-radius:3px;background:#fff;color:#c8102e;text-align:center;font-size:13px;line-height:1}'
 +'.sx-eta-c i{font-style:normal;opacity:.85}'
@@ -334,22 +335,21 @@ var bar=document.createElement('div');bar.className='sx-eta';bar.setAttribute('r
 var pp=document.createElement('div');pp.className='sx-eta-pp';
 var ct=document.createElement('div');ct.className='sx-eta-pp sx-eta-cart';
 var lastKey='';
-var CLK2='<span class="sx-eta-c"><span><u data-k="h"></u><small>hs</small></span><i>:</i><span><u data-k="m"></u><small>min</small></span><i>:</i><span><u data-k="s"></u><small>seg</small></span></span>';
-function caja(t1,t2,t3,reloj,z){return '<p class="sx-eta-k"><span class="sx-eta-dot"></span>Envío en moto · '+(z||ZONA)+'</p><div class="sx-eta-row"><div class="sx-eta-pt"><p class="sx-eta-p1">'+t1+'</p><p class="sx-eta-p2">'+t2+'</p></div>'+(reloj?'<div class="sx-eta-pc">'+CLK2+'</div>':'')+'</div><p class="sx-eta-ft">'+t3+'</p>';}
+function caja(t1,t2,t3,reloj,z){return '<p class="sx-eta-k"><span class="sx-eta-dot"></span>Envío en moto · '+(z||ZONA)+'</p><div class="sx-eta-row"><div class="sx-eta-pt"><p class="sx-eta-p1">'+t1+'</p><p class="sx-eta-p2">'+t2+'</p></div>'+(reloj?CLK:'')+'</div><p class="sx-eta-ft">'+t3+'</p>';}
 function render(){
   var c=calc(),key=c.cuenta+'|'+c.dia+'|'+(c.esp?1:0);
   if(key!==lastKey){
     lastKey=key;
     if(c.cuenta&&c.esp){
       var hs=c.esp.corte+' hs',tz=c.esp.zona+'<span class="sx-eta-wa">¿No sabés si llegamos a tu zona? <a href="'+WA+'" target="_blank" rel="noopener">Consultanos por WhatsApp</a></span><span class="sx-eta-wa">Por Correo Argentino se despacha mañana</span>';
-      bar.innerHTML='<div class="sx-eta-in"><span class="sx-eta-t">'+ICO+'<span class="sx-eta-d">Comprá hoy hasta las '+hs+' y te llega <b>mañana '+c.dia+'</b><em> · CABA y algunas zonas de GBA</em></span><span class="sx-eta-m">Comprá hasta las '+hs+' y te llega <b>mañana</b><br><em>CABA y algunas zonas de GBA</em></span></span>'+CLK+'</div>';
+      bar.innerHTML='<div class="sx-eta-in"><span class="sx-eta-t">'+'<span class="sx-eta-d">Comprá hoy hasta las '+hs+' y te llega <b>mañana '+c.dia+'</b><em> · CABA y algunas zonas de GBA</em></span><span class="sx-eta-m">Comprá hoy hasta las '+hs+' y te llega <b>mañana</b><br><em>CABA y algunas zonas de GBA</em></span></span>'+CLK+'</div>';
       pp.innerHTML=caja('Llega <b>mañana, '+c.dia+'</b>','Comprando hoy hasta las '+hs,tz,1,'CABA y zonas de GBA');
-      ct.innerHTML=caja('Llega <b>mañana, '+c.dia+'</b>','Terminando la compra antes de las '+hs,tz,1,'CABA y zonas de GBA');
+      ct.innerHTML=caja('Llega <b>mañana, '+c.dia+'</b>','Terminando la compra hoy hasta las '+hs,tz,1,'CABA y zonas de GBA');
     }else if(c.cuenta){
       var t2='Por Correo Argentino se despacha mañana';
-      bar.innerHTML='<div class="sx-eta-in"><span class="sx-eta-t">'+ICO+'<span class="sx-eta-d">Comprá hoy antes de las 23:59 y te llega <b>mañana '+c.dia+'</b><em> · Envío en moto '+ZONA+'</em></span><span class="sx-eta-m">Comprá hoy y te llega <b>mañana</b><em> · '+ZCORTA+'</em></span></span>'+CLK+'</div>';
-      pp.innerHTML=caja('Llega <b>mañana, '+c.dia+'</b>','Comprando antes de las 23:59',t2,1);
-      ct.innerHTML=caja('Llega <b>mañana, '+c.dia+'</b>','Terminando la compra antes de las 23:59',t2,1);
+      bar.innerHTML='<div class="sx-eta-in"><span class="sx-eta-t">'+'<span class="sx-eta-d">Comprá hoy y te llega <b>mañana '+c.dia+'</b><em> · Envío en moto '+ZONA+'</em></span><span class="sx-eta-m">Comprá hoy y te llega <b>mañana</b><em> · '+ZCORTA+'</em></span></span>'+CLK+'</div>';
+      pp.innerHTML=caja('Llega <b>mañana, '+c.dia+'</b>','Comprando hoy',t2,1);
+      ct.innerHTML=caja('Llega <b>mañana, '+c.dia+'</b>','Terminando la compra hoy',t2,1);
     }else{
       bar.innerHTML=pp.innerHTML=ct.innerHTML='';
     }

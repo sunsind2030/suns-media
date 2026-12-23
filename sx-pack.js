@@ -294,18 +294,17 @@ function calc(){
   return {esp:e,cuenta:nx.getTime()===man.getTime()&&s>0,dia:DIAS[nx.getUTCDay()]+' '+nx.getUTCDate(),h:Math.floor(s/3600),m:Math.floor(s%3600/60),s:s%60};
 }
 var ICO='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6M12 2v3"/></svg>';
-/* sin reloj (pedido 23/12). La marca vacia .sx-eta-c tiene que quedar: el diseño de Tiendanube oculta los carteles que no la tienen */
-var CLK='<span class="sx-eta-c" style="display:none"></span>';
+var CLK='<span class="sx-eta-c"><small>Te quedan</small><span class="sx-eta-n"><u data-k="h"></u>:<u data-k="m"></u>:<u data-k="s"></u></span></span>';
 var css='.suns-envio{display:none!important}'
 +'.sx-eta{background:#c8102e;color:#fff;font-family:inherit;position:relative;z-index:2}'
 +'.sx-eta-in{display:flex;align-items:center;justify-content:center;gap:14px;min-height:34px;padding:5px 12px;font-size:12px;line-height:1.25;letter-spacing:.02em;text-align:left}'
 +'.sx-eta-t{display:flex;align-items:center;gap:7px}.sx-eta-t svg{flex:0 0 auto}'
 +'.sx-eta-t b{font-weight:700;text-transform:uppercase;letter-spacing:.04em}'
 +'.sx-eta-t em{font-style:normal;opacity:.8}'
-+'.sx-eta-m{display:none;text-align:center;line-height:1.4}'
-+'.sx-eta-c{display:inline-flex;align-items:center;gap:3px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}'
-+'.sx-eta-c u{text-decoration:none;display:inline-block;min-width:24px;padding:3px 0;border-radius:3px;background:#fff;color:#c8102e;text-align:center;font-size:13px;line-height:1}'
-+'.sx-eta-c i{font-style:normal;opacity:.85}'
++'.sx-eta-m{display:none;line-height:1.4}'
++'.sx-eta-c{flex:0 0 auto;display:inline-flex;align-items:center;gap:9px;padding-left:14px;border-left:1px solid rgba(255,255,255,.3);white-space:nowrap}'
++'.sx-eta-c small{font-size:9px;line-height:1;font-weight:500;letter-spacing:.1em;text-transform:uppercase;opacity:.8}'
++'.sx-eta-n{font-size:15px;line-height:1;font-weight:700;letter-spacing:.02em;font-variant-numeric:tabular-nums}.sx-eta-n u{text-decoration:none;display:inline-block;min-width:1.28em;text-align:center}'
 +'.sx-eta-pp{margin:4px 0 18px;padding:14px 16px 12px;background:#111;color:#fff;font-family:inherit;text-align:left;border-radius:0}'
 +'.sx-eta-row{display:flex;align-items:center;justify-content:space-between;gap:12px}'
 +'.sx-eta-pt{flex:1 1 auto;min-width:0}'
@@ -317,19 +316,17 @@ var css='.suns-envio{display:none!important}'
 +'.sx-eta-pp .sx-eta-p1{font-size:16px;line-height:1.2;font-weight:600;color:#fff;text-wrap:balance}'
 +'.sx-eta-pp .sx-eta-p1 b{font-weight:700}'
 +'.sx-eta-pp .sx-eta-p2{font-size:12px;line-height:1.3;color:#b5b5b5;margin-top:4px!important}'
-+'.sx-eta-pc{flex:0 0 auto}'
-+'.sx-eta-pp .sx-eta-c{display:flex;align-items:flex-start;gap:3px;color:#fff;font-weight:600}'
-+'.sx-eta-pp .sx-eta-c>span{display:flex;flex-direction:column;align-items:center}'
-+'.sx-eta-pp .sx-eta-c u{background:none;color:#fff;min-width:0;width:auto;padding:0;border-radius:0;font-size:22px;line-height:1;font-weight:600;letter-spacing:0;font-variant-numeric:tabular-nums}'
-+'.sx-eta-pp .sx-eta-c small{display:block;margin-top:5px;font-size:9px;line-height:1;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#8a8a8a}'
-+'.sx-eta-pp .sx-eta-c i{font-style:normal;font-size:18px;line-height:1.1;color:#555;opacity:1}'
++'.sx-eta-pp .sx-eta-c{flex-direction:column;align-items:flex-start;gap:7px;padding:3px 0 3px 16px;border-left-color:#333}'
++'.sx-eta-pp .sx-eta-c small{font-size:9px;letter-spacing:.14em;color:#9b9b9b;opacity:1}'
++'.sx-eta-pp .sx-eta-n{font-size:19px;font-weight:600}'
 +'.sx-eta-ft{margin-top:12px!important;padding-top:10px;border-top:1px solid #2b2b2b;font-size:11px;line-height:1.3;color:#9b9b9b;letter-spacing:.02em}'
 +'.sx-eta-ft b{font-weight:600;color:#fff}.sx-eta-wa{display:block;margin-top:5px}.sx-eta-wa a{color:#fff!important;font-weight:600;white-space:nowrap;text-decoration:underline;text-underline-offset:2px}@media(max-width:345px){.sx-eta-k{letter-spacing:.06em}}'
 +'.sx-eta-cart{margin:0 0 14px}'
 +'@media(max-width:767px){.sx-eta-in{gap:8px;min-height:32px;padding:4px 6px;font-size:10.5px;letter-spacing:0}.sx-eta-d{display:none}.sx-eta-m{display:inline}'
-+'.sx-eta-t{gap:5px}.sx-eta-t svg{width:13px;height:13px}.sx-eta-c u{min-width:19px;font-size:11.5px;padding:3px 0}'
++'.sx-eta-t{gap:5px}.sx-eta-t svg{width:13px;height:13px}.sx-eta-c{flex-direction:column;align-items:flex-start;gap:4px;padding-left:11px}.sx-eta-c small{font-size:7.5px}.sx-eta-n{font-size:13.5px}'
 +'.sx-eta-pp{padding:13px 14px 11px}.sx-eta-row{gap:10px}.sx-eta-pp .sx-eta-p1{font-size:15px}.sx-eta-pp .sx-eta-p2{font-size:11.5px}'
-+'.sx-eta-pp .sx-eta-c u{font-size:21px}.sx-eta-pp .sx-eta-c i{font-size:17px}}';
++'.sx-eta-pp .sx-eta-c{padding-left:13px}.sx-eta-pp .sx-eta-c small{font-size:8.5px}.sx-eta-pp .sx-eta-n{font-size:18px}}'
++'@media(max-width:345px){.sx-eta-in{font-size:9.6px}.sx-eta-pp .sx-eta-n{font-size:16px}}';
 var st=document.createElement('style');st.id='sx-eta-css';st.textContent=css;document.head.appendChild(st);
 var bar=document.createElement('div');bar.className='sx-eta';bar.setAttribute('role','note');
 var pp=document.createElement('div');pp.className='sx-eta-pp';
@@ -342,14 +339,14 @@ function render(){
     lastKey=key;
     if(c.cuenta&&c.esp){
       var hs=c.esp.corte+' hs',tz=c.esp.zona+'<span class="sx-eta-wa">¿No sabés si llegamos a tu zona? <a href="'+WA+'" target="_blank" rel="noopener">Consultanos por WhatsApp</a></span><span class="sx-eta-wa">Por Correo Argentino se despacha mañana</span>';
-      bar.innerHTML='<div class="sx-eta-in"><span class="sx-eta-t">'+'<span class="sx-eta-d">Comprá hoy hasta las '+hs+' y te llega <b>mañana '+c.dia+'</b><em> · CABA y algunas zonas de GBA</em></span><span class="sx-eta-m">Comprá hoy hasta las '+hs+' y te llega <b>mañana</b><br><em>CABA y algunas zonas de GBA</em></span></span>'+CLK+'</div>';
+      bar.innerHTML='<div class="sx-eta-in"><span class="sx-eta-t">'+'<span class="sx-eta-d">Comprá hoy hasta las '+hs+' y te llega <b>mañana '+c.dia+'</b><em> · CABA y algunas zonas de GBA</em></span><span class="sx-eta-m">Comprá hasta las '+hs+' y te llega <b>mañana</b><br><em>CABA y algunas zonas de GBA</em></span></span>'+CLK+'</div>';
       pp.innerHTML=caja('Llega <b>mañana, '+c.dia+'</b>','Comprando hoy hasta las '+hs,tz,1,'CABA y zonas de GBA');
-      ct.innerHTML=caja('Llega <b>mañana, '+c.dia+'</b>','Terminando la compra hoy hasta las '+hs,tz,1,'CABA y zonas de GBA');
+      ct.innerHTML=caja('Llega <b>mañana, '+c.dia+'</b>','Comprando hoy hasta las '+hs,tz,1,'CABA y zonas de GBA');
     }else if(c.cuenta){
       var t2='Por Correo Argentino se despacha mañana';
-      bar.innerHTML='<div class="sx-eta-in"><span class="sx-eta-t">'+'<span class="sx-eta-d">Comprá hoy y te llega <b>mañana '+c.dia+'</b><em> · Envío en moto '+ZONA+'</em></span><span class="sx-eta-m">Comprá hoy y te llega <b>mañana</b><em> · '+ZCORTA+'</em></span></span>'+CLK+'</div>';
-      pp.innerHTML=caja('Llega <b>mañana, '+c.dia+'</b>','Comprando hoy',t2,1);
-      ct.innerHTML=caja('Llega <b>mañana, '+c.dia+'</b>','Terminando la compra hoy',t2,1);
+      bar.innerHTML='<div class="sx-eta-in"><span class="sx-eta-t">'+'<span class="sx-eta-d">Comprá hoy antes de las 23:59 y te llega <b>mañana '+c.dia+'</b><em> · Envío en moto '+ZONA+'</em></span><span class="sx-eta-m">Comprá hoy y te llega <b>mañana</b><em> · '+ZCORTA+'</em></span></span>'+CLK+'</div>';
+      pp.innerHTML=caja('Llega <b>mañana, '+c.dia+'</b>','Comprando antes de las 23:59',t2,1);
+      ct.innerHTML=caja('Llega <b>mañana, '+c.dia+'</b>','Terminando la compra antes de las 23:59',t2,1);
     }else{
       bar.innerHTML=pp.innerHTML=ct.innerHTML='';
     }

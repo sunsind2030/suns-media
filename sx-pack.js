@@ -106,13 +106,15 @@ function css(){if($('#sx-pk2-css'))return;var s=document.createElement('style');
 '.sx-pi-xs{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#111;color:#fff!important;border-radius:12px;padding:14px 16px;text-decoration:none!important;margin-top:12px}.sx-pi-xs b{display:block;font-size:13px;font-weight:800;letter-spacing:.3px;color:#fff}.sx-pi-xs span{display:block;font-size:12px;color:#d9d9d9;margin-top:2px}.sx-pi-xs svg{width:22px;height:22px;flex:0 0 auto;color:#fff}'+
 '.sx-pi-q{border-bottom:1px solid #ececec}.sx-pi-q:last-child{border-bottom:0}.sx-pi-q summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;font-weight:700;padding:11px 0;color:#111}.sx-pi-q summary::-webkit-details-marker{display:none}.sx-pi-q summary:after{content:"+";font-size:18px;font-weight:400}.sx-pi-q[open] summary:after{content:"–"}.sx-pi-q p{font-size:13px;line-height:1.5;color:#444;margin:0 0 12px}';
 document.head.appendChild(s);}
+/* Navidad 2026: 1 = 23/12 hasta las 21 hs, 2 = desde ahi hasta el 24/12 inclusive, 0 = normal */
+function nav(a,b,c){var t=new Date(Date.now()-3*36e5).toISOString().slice(0,13);return t>='2026-12-23T00'&&t<'2026-12-23T21'?b:(t>='2026-12-23T21'&&t<'2026-12-25T00'?c:a);}
 /* ---------- Home ---------- */
 function card(o){var sv=o.sep&&o.sep>o.p?f100(o.sep-o.p):0,pr;
 if(o.x3)pr='<span class="sx-pk2-o">20% OFF llevando 3</span><span class="sx-pk2-n">Se aplica solo en el carrito</span>';
 else pr='<span class="sx-pk2-pr"><span class="sx-pk2-p">'+fm(o.p)+'</span>'+(sv?'<span class="sx-pk2-s">'+fm(o.sep)+'</span>':'')+'</span><span class="sx-pk2-tr">'+fm(o.p*0.9)+' con transferencia / efectivo</span>';
 return '<a class="sx-pk2-c" href="'+o.h+'"><span class="sx-pk2-im"><img src="'+o.i+'" alt="'+o.k+' '+o.t+'" loading="lazy"><span class="sx-pk2-bd">'+(sv?'<span class="sx-pk2-sv">Ahorrás '+fm(sv)+'</span>':(o.x3?'<span class="sx-pk2-sv">20% OFF</span>':''))+(o.fs?'<span class="sx-pk2-fs">Envío gratis</span>':'')+'</span></span><span class="sx-pk2-i"><span class="sx-pk2-k">'+o.k+'</span><span class="sx-pk2-t">'+o.t+'</span><span class="sx-pk2-d">'+o.d+'</span>'+pr+'<span class="sx-pk2-b">'+(o.x3?'Armar mi pack':'Comprar pack')+'</span></span></a>';}
 function home(){if(!B.classList.contains('template-home'))return 1;[].forEach.call(document.querySelectorAll('.sv-nw .js-item-product'),function(c){if(c.querySelector('a[href*="/productos/pack-x"]'))c.remove();});var old=$('section.sx-pk');if(old)old.remove();if($('.sx-pk2'))return 1;var a=$('section.sv-cats');if(!a)return 0;css();var s=document.createElement('section');s.className='sx-pk2';
-s.innerHTML='<div class="sx-pk2-in"><div class="sx-pk2-top"><div><span class="sx-pk2-eb">'+IC.bolt+'Oferta express · Hasta agotar stock</span><h2 class="sx-pk2-h">Súper Packs</h2><p class="sx-pk2-sub">Precio especial por llevar más. Comprando hoy, llega mañana en moto a CABA y GBA.</p></div><div class="sx-pk2-act"><a class="sx-pk2-all" href="/packs/">Ver todos</a><div class="sx-pk2-nav"><button type="button" aria-label="Anterior" data-d="-1">‹</button><button type="button" aria-label="Siguiente" data-d="1">›</button></div></div></div><div class="sx-pk2-row">'+PK.filter(function(o){return !o.off;}).map(card).join('')+'</div></div>';
+s.innerHTML='<div class="sx-pk2-in"><div class="sx-pk2-top"><div><span class="sx-pk2-eb">'+IC.bolt+'Oferta express · Hasta agotar stock</span><h2 class="sx-pk2-h">Súper Packs</h2><p class="sx-pk2-sub">Precio especial por llevar más.'+nav(' Comprando hoy, llega mañana en moto a CABA y GBA.',' Comprando hoy hasta las 21 hs, llega mañana en moto a CABA y algunas zonas de GBA.','')+'</p></div><div class="sx-pk2-act"><a class="sx-pk2-all" href="/packs/">Ver todos</a><div class="sx-pk2-nav"><button type="button" aria-label="Anterior" data-d="-1">‹</button><button type="button" aria-label="Siguiente" data-d="1">›</button></div></div></div><div class="sx-pk2-row">'+PK.filter(function(o){return !o.off;}).map(card).join('')+'</div></div>';
 a.parentNode.insertBefore(s,a.nextSibling);var row=$('.sx-pk2-row',s);[].forEach.call(s.querySelectorAll('.sx-pk2-nav button'),function(b){b.addEventListener('click',function(){row.scrollBy({left:(+b.getAttribute('data-d'))*row.clientWidth*0.9,behavior:'smooth'});});});return 1;}
 /* ---------- Pagina de producto del pack ---------- */
 function tbl(t){return '<p class="sx-pi-tn">'+t.n+'</p><table class="sx-pi-t"><thead><tr>'+t.c.map(function(c){return '<th>'+c+'</th>';}).join('')+'</tr></thead><tbody>'+t.r.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>'+(t.x?'<p class="sx-pi-x">'+t.x+'</p>':'');}
@@ -123,7 +125,7 @@ if(!$('.sx-po')){var P=lp()||o.p,sv=o.sep&&o.sep>P?f100(o.sep-P):0,b=document.cr
 b.innerHTML='<div class="sx-po-top">'+IC.bolt+'Oferta express · Hasta agotar stock</div>'+
 '<div class="sx-po-b">'+(sv?'<div class="sx-po-r"><span>Comprando por separado</span><s>'+fm(o.sep)+'</s></div><div class="sx-po-r sx-po-big"><span>Con el pack</span><b>'+fm(P)+'</b></div><span class="sx-po-sv">Ahorrás '+fm(sv)+' · '+Math.round(sv*100/o.sep)+'% OFF</span>':'<div class="sx-po-r sx-po-big"><span>Precio del pack</span><b>'+fm(P)+'</b></div>')+
 '<div class="sx-po-tr">o '+fm(P*0.9)+' pagando con transferencia o efectivo</div></div>'+
-'<ul class="sx-po-ul">'+(o.fs?'<li>'+IC.truck+'<span><b>Envío gratis</b> a todo el país</span></li>':'')+'<li>'+IC.clock+'<span><b>Llega mañana</b> en moto a CABA y GBA comprando hoy</span></li><li>'+IC.swap+'<span><b>Cambios fáciles:</b> si no te queda, lo cambiás</span></li></ul>';
+'<ul class="sx-po-ul">'+(o.fs?'<li>'+IC.truck+'<span><b>Envío gratis</b> a todo el país</span></li>':'')+'<li>'+IC.clock+'<span>'+nav('<b>Llega mañana</b> en moto a CABA y GBA comprando hoy','<b>Llega mañana</b> en moto a CABA y algunas zonas de GBA comprando hoy hasta las 21 hs','<b>Envío en moto</b> a CABA y GBA')+'</span></li><li>'+IC.swap+'<span><b>Cambios fáciles:</b> si no te queda, lo cambiás</span></li></ul>';
 pc.parentNode.insertBefore(b,pc.nextSibling);}
 if(!$('.sx-pi')){var s=document.createElement('section');s.className='sx-pi';var u=o.u||'Prenda';
 s.innerHTML=(o.bn?'<div class="sx-pi-s"><h3 class="sx-pi-h">Por qué te va a encantar</h3><div class="sx-pi-bn">'+o.bn.map(function(x){return '<div class="sx-pi-bi">'+(IC[x[0]]||IC.check)+'<b>'+x[1]+'</b><span>'+x[2]+'</span></div>';}).join('')+'</div></div>':'')+'<div class="sx-pi-s"><h3 class="sx-pi-h">Qué incluye tu pack</h3><ul class="sx-pi-l">'+o.inc.map(function(t){return '<li>'+IC.check+'<span>'+t+'</span></li>';}).join('')+(o.fs?'<li>'+IC.check+'<span>Envío gratis incluido</span></li>':'')+'</ul>'+(o.xs?'<a class="sx-pi-xs" href="'+o.xs.h+'"><span><b>'+o.xs.t+'</b><span>'+o.xs.d+'</span></span>'+IC.arrow+'</a>':'')+'</div>'+
@@ -131,7 +133,7 @@ s.innerHTML=(o.bn?'<div class="sx-pi-s"><h3 class="sx-pi-h">Por qué te va a enc
 (o.tz&&o.tz.length?'<div class="sx-pi-s"><h3 class="sx-pi-h">Guía de talles</h3>'+o.tz.map(tbl).join('')+'<p class="sx-pi-x">Medidas en cm, tomadas con la prenda apoyada sobre una superficie plana. Pueden variar 1/2 cm.</p></div>':'')+
 '<div class="sx-pi-s"><h3 class="sx-pi-h">Preguntas sobre el pack</h3>'+
 qa('¿Puedo elegir talles y colores distintos?','Sí. Cada prenda del pack se elige por separado: podés llevar dos iguales o combinarlas como quieras (por ejemplo, una para vos y otra para regalar).')+
-qa('¿Cuándo me llega?','De domingo a viernes, comprando hoy te llega mañana en moto a CABA y GBA. Al resto del país lo despachamos al día siguiente por Correo Argentino.')+
+qa('¿Cuándo me llega?',nav('De domingo a viernes, comprando hoy te llega mañana en moto a CABA y GBA. Al resto del país lo despachamos al día siguiente por Correo Argentino.','Comprando hoy hasta las 21 hs te llega mañana en moto a CABA y algunas zonas de GBA: 3 de Febrero, San Martín, Morón y Hurlingham, entre otras. Si no sabés si llegamos a tu zona, consultanos. Al resto del país lo despachamos al día siguiente por Correo Argentino.','Hacemos envíos en moto a CABA y GBA, y por Correo Argentino a todo el país. Por las fiestas, consultanos cuándo te llega.'))+
 qa('¿Hasta cuándo está esta oferta?','Es una oferta express con stock limitado: el precio del pack se mantiene hasta agotar stock.')+
 (o.fs?qa('¿El envío es gratis?','Sí. El pack tiene envío gratis a todo el país, sin monto mínimo.'):'')+
 qa('¿Y si no me queda?','Cambios fáciles: si no te queda, lo cambiás. Escribinos por WhatsApp y te ayudamos.')+'</div>';
@@ -272,10 +274,13 @@ var q;new MutationObserver(function(){if(q)return;q=setTimeout(function(){q=0;fi
 /* SUNS · Contador "comprando hoy antes de las 23:59 te llega mañana": barra roja fija arriba en todas las paginas + caja negra en producto (abajo del precio) + caja negra en carrito. Reemplaza a la vista el cartel chico .suns-envio (app timer-envio-suns), que queda oculto. */
 (function(){
 if(window.sxEta)return;window.sxEta=1;
-/* Dias SIN entrega en moto: NO_DIAS = dias de la semana (0=domingo) y NO_FECHAS = feriados (AAAA-MM-DD). Si mañana no hay entrega, en vez del contador se muestra el dia que llega. */
+/* Dias SIN entrega en moto: NO_DIAS = dias de la semana (0=domingo) y NO_FECHAS = feriados (AAAA-MM-DD). Si mañana no hay entrega, no se muestra nada. */
 var NO_DIAS=[0];
 var NO_FECHAS=['2026-12-07','2026-12-25','2027-01-01'];
 var ZONA='CABA y GBA',ZCORTA='CABA/GBA';
+/* Dias especiales: clave = dia de la compra (AAAA-MM-DD). corte = hora hasta la que se promete para mañana (despues de esa hora no se muestra nada); zona = texto de zonas */
+var ESP={'2026-12-23':{corte:21,zona:'<b>CABA</b> y algunas zonas de <b>GBA</b>: 3 de Febrero, San Martín, Morón y Hurlingham, entre otras.'}};
+var WA='https://wa.me/5491139465267?text='+encodeURIComponent('Hola! Quiero saber si comprando hoy me llega mañana 24. Mi zona es: ');
 var DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
 function p2(n){return (n<10?'0':'')+n;}
 function ymd(d){return d.toISOString().slice(0,10);}
@@ -285,8 +290,8 @@ function calc(){
   var hoy=Date.UTC(ar.getUTCFullYear(),ar.getUTCMonth(),ar.getUTCDate());
   var man=new Date(hoy+864e5),nx=man,k=0;
   while(!hayEntrega(nx)&&k++<20)nx=new Date(nx.getTime()+864e5);
-  var s=Math.max(0,Math.floor((hoy+864e5-ar.getTime())/1000));
-  return {cuenta:nx.getTime()===man.getTime(),dia:DIAS[nx.getUTCDay()]+' '+nx.getUTCDate(),h:Math.floor(s/3600),m:Math.floor(s%3600/60),s:s%60};
+  var e=ESP[ymd(new Date(hoy))]||null,s=Math.max(0,Math.floor((hoy+(e?e.corte*36e5:864e5)-ar.getTime())/1000));
+  return {esp:e,cuenta:nx.getTime()===man.getTime()&&s>0,dia:DIAS[nx.getUTCDay()]+' '+nx.getUTCDate(),h:Math.floor(s/3600),m:Math.floor(s%3600/60),s:s%60};
 }
 var ICO='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6M12 2v3"/></svg>';
 var CLK='<span class="sx-eta-c"><u data-k="h"></u><i>:</i><u data-k="m"></u><i>:</i><u data-k="s"></u></span>';
@@ -318,6 +323,7 @@ var css='.suns-envio{display:none!important}'
 +'.sx-eta-pp .sx-eta-c small{display:block;margin-top:5px;font-size:9px;line-height:1;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#8a8a8a}'
 +'.sx-eta-pp .sx-eta-c i{font-style:normal;font-size:18px;line-height:1.1;color:#555;opacity:1}'
 +'.sx-eta-ft{margin-top:12px!important;padding-top:10px;border-top:1px solid #2b2b2b;font-size:11px;line-height:1.3;color:#9b9b9b;letter-spacing:.02em}'
++'.sx-eta-ft b{font-weight:600;color:#fff}.sx-eta-wa{display:block;margin-top:5px}.sx-eta-wa a{color:#fff!important;font-weight:600;white-space:nowrap;text-decoration:underline;text-underline-offset:2px}@media(max-width:345px){.sx-eta-k{letter-spacing:.06em}}'
 +'.sx-eta-cart{margin:0 0 14px}'
 +'@media(max-width:767px){.sx-eta-in{gap:8px;min-height:32px;padding:4px 6px;font-size:10.5px;letter-spacing:0}.sx-eta-d{display:none}.sx-eta-m{display:inline}'
 +'.sx-eta-t{gap:5px}.sx-eta-t svg{width:13px;height:13px}.sx-eta-c u{min-width:19px;font-size:11.5px;padding:3px 0}'
@@ -329,22 +335,25 @@ var pp=document.createElement('div');pp.className='sx-eta-pp';
 var ct=document.createElement('div');ct.className='sx-eta-pp sx-eta-cart';
 var lastKey='';
 var CLK2='<span class="sx-eta-c"><span><u data-k="h"></u><small>hs</small></span><i>:</i><span><u data-k="m"></u><small>min</small></span><i>:</i><span><u data-k="s"></u><small>seg</small></span></span>';
-function caja(t1,t2,t3,reloj){return '<p class="sx-eta-k"><span class="sx-eta-dot"></span>Envío en moto · '+ZONA+'</p><div class="sx-eta-row"><div class="sx-eta-pt"><p class="sx-eta-p1">'+t1+'</p><p class="sx-eta-p2">'+t2+'</p></div>'+(reloj?'<div class="sx-eta-pc">'+CLK2+'</div>':'')+'</div><p class="sx-eta-ft">'+t3+'</p>';}
+function caja(t1,t2,t3,reloj,z){return '<p class="sx-eta-k"><span class="sx-eta-dot"></span>Envío en moto · '+(z||ZONA)+'</p><div class="sx-eta-row"><div class="sx-eta-pt"><p class="sx-eta-p1">'+t1+'</p><p class="sx-eta-p2">'+t2+'</p></div>'+(reloj?'<div class="sx-eta-pc">'+CLK2+'</div>':'')+'</div><p class="sx-eta-ft">'+t3+'</p>';}
 function render(){
-  var c=calc(),key=c.cuenta+'|'+c.dia;
+  var c=calc(),key=c.cuenta+'|'+c.dia+'|'+(c.esp?1:0);
   if(key!==lastKey){
     lastKey=key;
-    if(c.cuenta){
+    if(c.cuenta&&c.esp){
+      var hs=c.esp.corte+' hs',tz=c.esp.zona+'<span class="sx-eta-wa">¿No sabés si llegamos a tu zona? <a href="'+WA+'" target="_blank" rel="noopener">Consultanos por WhatsApp</a></span><span class="sx-eta-wa">Por Correo Argentino se despacha mañana</span>';
+      bar.innerHTML='<div class="sx-eta-in"><span class="sx-eta-t">'+ICO+'<span class="sx-eta-d">Comprá hoy hasta las '+hs+' y te llega <b>mañana '+c.dia+'</b><em> · CABA y algunas zonas de GBA</em></span><span class="sx-eta-m">Comprá hasta las '+hs+' y te llega <b>mañana</b><br><em>CABA y algunas zonas de GBA</em></span></span>'+CLK+'</div>';
+      pp.innerHTML=caja('Llega <b>mañana, '+c.dia+'</b>','Comprando hoy hasta las '+hs,tz,1,'CABA y zonas de GBA');
+      ct.innerHTML=caja('Llega <b>mañana, '+c.dia+'</b>','Terminando la compra antes de las '+hs,tz,1,'CABA y zonas de GBA');
+    }else if(c.cuenta){
       var t2='Por Correo Argentino se despacha mañana';
       bar.innerHTML='<div class="sx-eta-in"><span class="sx-eta-t">'+ICO+'<span class="sx-eta-d">Comprá hoy antes de las 23:59 y te llega <b>mañana '+c.dia+'</b><em> · Envío en moto '+ZONA+'</em></span><span class="sx-eta-m">Comprá hoy y te llega <b>mañana</b><em> · '+ZCORTA+'</em></span></span>'+CLK+'</div>';
       pp.innerHTML=caja('Llega <b>mañana, '+c.dia+'</b>','Comprando antes de las 23:59',t2,1);
       ct.innerHTML=caja('Llega <b>mañana, '+c.dia+'</b>','Terminando la compra antes de las 23:59',t2,1);
     }else{
-      var t3='Por Correo Argentino se despacha el '+c.dia;
-      bar.innerHTML='<div class="sx-eta-in"><span class="sx-eta-t">'+ICO+'<span class="sx-eta-d">Envío en moto '+ZONA+' · Comprando hoy te llega el <b>'+c.dia+'</b></span><span class="sx-eta-m">Moto '+ZCORTA+' · Te llega el <b>'+c.dia+'</b></span></span></div>';
-      pp.innerHTML=caja('Llega el <b>'+c.dia+'</b>','Comprando hoy',t3,0);
-      ct.innerHTML=caja('Llega el <b>'+c.dia+'</b>','Terminando la compra hoy',t3,0);
+      bar.innerHTML=pp.innerHTML=ct.innerHTML='';
     }
+    [bar,pp,ct].forEach(function(el){el.style.display=c.cuenta?'':'none';});
   }
   if(c.cuenta){
     var v={h:p2(c.h),m:p2(c.m),s:p2(c.s)};

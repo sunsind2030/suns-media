@@ -107,7 +107,7 @@ function css(){if($('#sx-pk2-css'))return;var s=document.createElement('style');
 '.sx-pi-q{border-bottom:1px solid #ececec}.sx-pi-q:last-child{border-bottom:0}.sx-pi-q summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;font-weight:700;padding:11px 0;color:#111}.sx-pi-q summary::-webkit-details-marker{display:none}.sx-pi-q summary:after{content:"+";font-size:18px;font-weight:400}.sx-pi-q[open] summary:after{content:"–"}.sx-pi-q p{font-size:13px;line-height:1.5;color:#444;margin:0 0 12px}';
 document.head.appendChild(s);}
 /* Navidad 2026: 1 = 23/12 hasta las 21 hs, 2 = desde ahi hasta el 24/12 inclusive, 0 = normal */
-function nav(a,b,c,f){var t=new Date(Date.now()-3*36e5).toISOString().slice(0,13);if(f&&t>='2026-12-30'&&t<'2027-01-04')return t<'2026-12-31'?f[0]:(t<'2027-01-01'?f[1]:(f[2]||a));return t>='2026-12-23T00'&&t<'2026-12-23T21'?b:(t>='2026-12-23T21'&&t<'2026-12-25T00'?c:a);}
+function nav(a,b,c,f){var t=new Date(Date.now()-3*36e5).toISOString().slice(0,13);if(t>='2026-12-30'&&t<'2027-01-01')return c;if(f&&t>='2027-01-01'&&t<'2027-01-04')return f;return t>='2026-12-23T00'&&t<'2026-12-23T21'?b:(t>='2026-12-23T21'&&t<'2026-12-25T00'?c:a);}
 /* ---------- Home ---------- */
 function card(o){var sv=o.sep&&o.sep>o.p?f100(o.sep-o.p):0,pr;
 if(o.x3)pr='<span class="sx-pk2-o">20% OFF llevando 3</span><span class="sx-pk2-n">Se aplica solo en el carrito</span>';
@@ -125,7 +125,7 @@ if(!$('.sx-po')){var P=lp()||o.p,sv=o.sep&&o.sep>P?f100(o.sep-P):0,b=document.cr
 b.innerHTML='<div class="sx-po-top">'+IC.bolt+'Oferta express · Hasta agotar stock</div>'+
 '<div class="sx-po-b">'+(sv?'<div class="sx-po-r"><span>Comprando por separado</span><s>'+fm(o.sep)+'</s></div><div class="sx-po-r sx-po-big"><span>Con el pack</span><b>'+fm(P)+'</b></div><span class="sx-po-sv">Ahorrás '+fm(sv)+' · '+Math.round(sv*100/o.sep)+'% OFF</span>':'<div class="sx-po-r sx-po-big"><span>Precio del pack</span><b>'+fm(P)+'</b></div>')+
 '<div class="sx-po-tr">o '+fm(P*0.9)+' pagando con transferencia o efectivo</div></div>'+
-'<ul class="sx-po-ul">'+(o.fs?'<li>'+IC.truck+'<span><b>Envío gratis</b> a todo el país</span></li>':'')+'<li>'+IC.clock+'<span>'+nav('<b>Llega mañana</b> en moto a CABA y GBA comprando hoy','<b>Llega mañana</b> en moto a CABA y algunas zonas de GBA comprando hoy hasta las 21 hs','<b>Envío en moto</b> a CABA y GBA',['<b>Recibilo mañana, jueves 31:</b> por Uber Moto a coordinar (CABA y GBA) o retirando en el local','<b>Recibilo hoy, jueves 31:</b> por Uber Moto a coordinar (CABA y GBA) o retirando en el local'])+'</span></li><li>'+IC.swap+'<span><b>Cambios fáciles:</b> si no te queda, lo cambiás</span></li></ul>';
+'<ul class="sx-po-ul">'+(o.fs?'<li>'+IC.truck+'<span><b>Envío gratis</b> a todo el país</span></li>':'')+'<li>'+IC.clock+'<span>'+nav('<b>Llega mañana</b> en moto a CABA y GBA comprando hoy','<b>Llega mañana</b> en moto a CABA y algunas zonas de GBA comprando hoy hasta las 21 hs','<b>Envío en moto</b> a CABA y GBA')+'</span></li><li>'+IC.swap+'<span><b>Cambios fáciles:</b> si no te queda, lo cambiás</span></li></ul>';
 pc.parentNode.insertBefore(b,pc.nextSibling);}
 if(!$('.sx-pi')){var s=document.createElement('section');s.className='sx-pi';var u=o.u||'Prenda';
 s.innerHTML=(o.bn?'<div class="sx-pi-s"><h3 class="sx-pi-h">Por qué te va a encantar</h3><div class="sx-pi-bn">'+o.bn.map(function(x){return '<div class="sx-pi-bi">'+(IC[x[0]]||IC.check)+'<b>'+x[1]+'</b><span>'+x[2]+'</span></div>';}).join('')+'</div></div>':'')+'<div class="sx-pi-s"><h3 class="sx-pi-h">Qué incluye tu pack</h3><ul class="sx-pi-l">'+o.inc.map(function(t){return '<li>'+IC.check+'<span>'+t+'</span></li>';}).join('')+(o.fs?'<li>'+IC.check+'<span>Envío gratis incluido</span></li>':'')+'</ul>'+(o.xs?'<a class="sx-pi-xs" href="'+o.xs.h+'"><span><b>'+o.xs.t+'</b><span>'+o.xs.d+'</span></span>'+IC.arrow+'</a>':'')+'</div>'+
@@ -133,7 +133,7 @@ s.innerHTML=(o.bn?'<div class="sx-pi-s"><h3 class="sx-pi-h">Por qué te va a enc
 (o.tz&&o.tz.length?'<div class="sx-pi-s"><h3 class="sx-pi-h">Guía de talles</h3>'+o.tz.map(tbl).join('')+'<p class="sx-pi-x">Medidas en cm, tomadas con la prenda apoyada sobre una superficie plana. Pueden variar 1/2 cm.</p></div>':'')+
 '<div class="sx-pi-s"><h3 class="sx-pi-h">Preguntas sobre el pack</h3>'+
 qa('¿Puedo elegir talles y colores distintos?','Sí. Cada prenda del pack se elige por separado: podés llevar dos iguales o combinarlas como quieras (por ejemplo, una para vos y otra para regalar).')+
-qa('¿Cuándo me llega?',nav('De domingo a viernes, comprando hoy te llega mañana en moto a CABA y GBA. Al resto del país lo despachamos al día siguiente por Correo Argentino.','Comprando hoy hasta las 21 hs te llega mañana en moto a CABA y algunas zonas de GBA: 3 de Febrero, San Martín, Morón y Hurlingham, entre otras. Si no sabés si llegamos a tu zona, consultanos. Al resto del país lo despachamos al día siguiente por Correo Argentino.','Hacemos envíos en moto a CABA y GBA, y por Correo Argentino a todo el país. Por las fiestas, consultanos cuándo te llega.',['El jueves 31 podés recibirlo por Uber Moto a coordinar (CABA y GBA) o retirarlo en el local. El costo del Uber Moto varía según la zona: es lo que salga el viaje en ese momento, no el precio de envío que figura en la web. Los pedidos que no salgan por Uber Moto ese día, salen el sábado 2. Los pedidos por Correo Argentino los despachamos entre el viernes 1 y el lunes 4. Cualquier duda, escribinos por WhatsApp.','El jueves 31 podés recibirlo por Uber Moto a coordinar (CABA y GBA) o retirarlo en el local. El costo del Uber Moto varía según la zona: es lo que salga el viaje en ese momento, no el precio de envío que figura en la web. Los pedidos que no salgan por Uber Moto ese día, salen el sábado 2. Los pedidos por Correo Argentino los despachamos entre el viernes 1 y el lunes 4. Cualquier duda, escribinos por WhatsApp.','De domingo a viernes, comprando hoy te llega mañana en moto a CABA y GBA. Los pedidos por Correo Argentino los despachamos hasta el lunes 4.']))+
+qa('¿Cuándo me llega?',nav('De domingo a viernes, comprando hoy te llega mañana en moto a CABA y GBA. Al resto del país lo despachamos al día siguiente por Correo Argentino.','Comprando hoy hasta las 21 hs te llega mañana en moto a CABA y algunas zonas de GBA: 3 de Febrero, San Martín, Morón y Hurlingham, entre otras. Si no sabés si llegamos a tu zona, consultanos. Al resto del país lo despachamos al día siguiente por Correo Argentino.','Hacemos envíos en moto a CABA y GBA, y por Correo Argentino a todo el país. Por las fiestas, consultanos cuándo te llega.','De domingo a viernes, comprando hoy te llega mañana en moto a CABA y GBA. Los pedidos por Correo Argentino los despachamos hasta el lunes 4.'))+
 qa('¿Hasta cuándo está esta oferta?','Es una oferta express con stock limitado: el precio del pack se mantiene hasta agotar stock.')+
 (o.fs?qa('¿El envío es gratis?','Sí. El pack tiene envío gratis a todo el país, sin monto mínimo.'):'')+
 qa('¿Y si no me queda?','Cambios fáciles: si no te queda, lo cambiás. Escribinos por WhatsApp y te ayudamos.')+'</div>';
@@ -276,14 +276,10 @@ var q;new MutationObserver(function(){if(q)return;q=setTimeout(function(){q=0;fi
 if(window.sxEta)return;window.sxEta=1;
 /* Dias SIN entrega en moto: NO_DIAS = dias de la semana (0=domingo) y NO_FECHAS = feriados (AAAA-MM-DD). Si mañana no hay entrega, no se muestra nada. */
 var NO_DIAS=[0];
-var NO_FECHAS=['2026-12-07','2026-12-25','2027-01-01'];
+var NO_FECHAS=['2026-12-07','2026-12-25','2026-12-31','2027-01-01']; /* con 31/12 y 1/1 el cartel no sale el mie 30 ni el jue 31; vuelve solo el vie 1/1 a las 00:00 con "te llega mañana sábado 2" */
 var ZONA='CABA y GBA',ZCORTA='CABA/GBA';
 /* Dias especiales: clave = dia de la compra (AAAA-MM-DD). corte = hora hasta la que se promete para mañana (despues de esa hora no se muestra nada); zona = texto de zonas */
 var ESP={'2026-12-23':{corte:21,zona:'<b>CABA</b> y algunas zonas de <b>GBA</b>: 3 de Febrero, San Martín, Morón y Hurlingham, entre otras.'}};
-/* Fin de año: compras del 30 y 31/12. El jueves 31 solo Uber Moto a coordinar o retiro en el local; lo que no sale por Uber Moto sale el sabado 2; Correo se despacha entre el viernes 1 y el lunes 4. Se apaga solo el 1/1 a las 00:00. */
-var WAFA='https://wa.me/5491139465267?text='+encodeURIComponent('Hola! Quiero consultar por el envío en Uber Moto. Mi zona es: ');
-var SINCLK='<span class="sx-eta-c" style="display:none"></span>'; /* marca vacia: en la tienda hay un CSS que oculta el cartel si no tiene reloj */
-var FA={'2026-12-30':{d:'mañana',reloj:1},'2026-12-31':{d:'hoy',reloj:0}},FAC='entre el viernes 1 y el lunes 4';
 var WA='https://wa.me/5491139465267?text='+encodeURIComponent('Hola! Quiero saber si comprando hoy me llega mañana 24. Mi zona es: ');
 var DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
 function p2(n){return (n<10?'0':'')+n;}
@@ -295,7 +291,7 @@ function calc(){
   var man=new Date(hoy+864e5),nx=man,k=0;
   while(!hayEntrega(nx)&&k++<20)nx=new Date(nx.getTime()+864e5);
   var e=ESP[ymd(new Date(hoy))]||null,s=Math.max(0,Math.floor((hoy+(e?e.corte*36e5:864e5)-ar.getTime())/1000));
-  return {hoy:ymd(new Date(hoy)),fa:FA[ymd(new Date(hoy))]||null,esp:e,cuenta:nx.getTime()===man.getTime()&&s>0,dia:DIAS[nx.getUTCDay()]+' '+nx.getUTCDate(),h:Math.floor(s/3600),m:Math.floor(s%3600/60),s:s%60};
+  return {hoy:ymd(new Date(hoy)),esp:e,cuenta:nx.getTime()===man.getTime()&&s>0,dia:DIAS[nx.getUTCDay()]+' '+nx.getUTCDate(),h:Math.floor(s/3600),m:Math.floor(s%3600/60),s:s%60};
 }
 var ICO='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6M12 2v3"/></svg>';
 var CLK='<span class="sx-eta-c"><small>Te quedan</small><span class="sx-eta-n"><u data-k="h"></u>:<u data-k="m"></u>:<u data-k="s"></u></span></span>';
@@ -326,15 +322,10 @@ var css='.suns-envio{display:none!important}'
 +'.sx-eta-ft{margin-top:12px!important;padding-top:10px;border-top:1px solid #2b2b2b;font-size:11px;line-height:1.3;color:#9b9b9b;letter-spacing:.02em}'
 +'.sx-eta-ft b{font-weight:600;color:#fff}.sx-eta-wa{display:block;margin-top:5px}.sx-eta-wa a{color:#fff!important;font-weight:600;white-space:nowrap;text-decoration:underline;text-underline-offset:2px}@media(max-width:345px){.sx-eta-k{letter-spacing:.06em}}'
 +'.sx-eta-cart{margin:0 0 14px}'
-+'.sx-eta-pp .sx-eta-l{list-style:none;margin:13px 0 0;padding:0;border-top:1px solid #2b2b2b}'
-+'.sx-eta-pp .sx-eta-l li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0;padding:8px 0;border-bottom:1px solid #2b2b2b;font-size:11.5px;line-height:1.3;color:#b5b5b5;text-align:right}'
-+'.sx-eta-pp .sx-eta-l li:last-child{border-bottom:0;padding-bottom:0}'
-+'.sx-eta-pp .sx-eta-l b{flex:0 0 auto;font-weight:600;color:#fff;text-align:left}'
 +'@media(max-width:767px){.sx-eta-in{gap:8px;min-height:32px;padding:4px 6px;font-size:10.5px;letter-spacing:0}.sx-eta-d{display:none}.sx-eta-m{display:inline}'
 +'.sx-eta-t{gap:5px}.sx-eta-t svg{width:13px;height:13px}.sx-eta-c{flex-direction:column;align-items:flex-start;gap:4px;padding-left:11px}.sx-eta-c small{font-size:7.5px}.sx-eta-n{font-size:13.5px}'
 +'.sx-eta-pp{padding:13px 14px 11px}.sx-eta-row{gap:10px}.sx-eta-pp .sx-eta-p1{font-size:15px}.sx-eta-pp .sx-eta-p2{font-size:11.5px}'
 +'.sx-eta-pp .sx-eta-c{padding-left:13px}.sx-eta-pp .sx-eta-c small{font-size:8.5px}.sx-eta-pp .sx-eta-n{font-size:18px}}'
-+'@media(max-width:374px){.sx-eta-fa .sx-eta-in{font-size:9.8px}.sx-eta-pp .sx-eta-l li{font-size:11px}}'
 +'@media(max-width:345px){.sx-eta-in{font-size:9.6px}.sx-eta-pp .sx-eta-n{font-size:16px}}';
 var st=document.createElement('style');st.id='sx-eta-css';st.textContent=css;document.head.appendChild(st);
 var bar=document.createElement('div');bar.className='sx-eta';bar.setAttribute('role','note');
@@ -342,17 +333,11 @@ var pp=document.createElement('div');pp.className='sx-eta-pp';
 var ct=document.createElement('div');ct.className='sx-eta-pp sx-eta-cart';
 var lastKey='';
 function caja(t1,t2,t3,reloj,z){return '<p class="sx-eta-k"><span class="sx-eta-dot"></span>Envío en moto · '+(z||ZONA)+'</p><div class="sx-eta-row"><div class="sx-eta-pt"><p class="sx-eta-p1">'+t1+'</p><p class="sx-eta-p2">'+t2+'</p></div>'+(reloj?CLK:'')+'</div><p class="sx-eta-ft">'+t3+'</p>';}
-function cajaFA(f,sub){var D=f.d.charAt(0).toUpperCase()+f.d.slice(1);return '<p class="sx-eta-k"><span class="sx-eta-dot"></span>Entregas de fin de año</p><div class="sx-eta-row"><div class="sx-eta-pt"><p class="sx-eta-p1">Recibilo <b>'+f.d+', jueves 31</b></p><p class="sx-eta-p2">'+sub+'</p></div>'+(f.reloj?CLK:SINCLK)+'</div><ul class="sx-eta-l"><li><b>Uber Moto</b><span>A coordinar · '+ZONA+'</span></li><li><b>Si no sale por Uber Moto</b><span>Sale el sábado 2</span></li><li><b>Retiro en el local</b><span>'+D+', jueves 31</span></li><li><b>Correo Argentino</b><span>Sale '+FAC+'</span></li></ul><p class="sx-eta-ft"><b>Costo del Uber Moto:</b> varía según la zona. Es lo que salga el viaje en ese momento, no el precio de envío que figura en la web.<span class="sx-eta-wa">¿Alguna duda? <a href="'+WAFA+'" target="_blank" rel="noopener">Escribinos por WhatsApp</a></span></p>';}
 function render(){
-  var c=calc(),ver=!!(c.cuenta||c.fa),key=c.cuenta+'|'+c.hoy+'|'+(c.esp?1:0);
+  var c=calc(),ver=!!c.cuenta,key=c.cuenta+'|'+c.hoy+'|'+(c.esp?1:0);
   if(key!==lastKey){
     lastKey=key;
-    bar.classList.toggle('sx-eta-fa',!!c.fa);
-    if(c.fa){
-      bar.innerHTML='<div class="sx-eta-in"><span class="sx-eta-t">'+'<span class="sx-eta-d">Recibilo <b>'+c.fa.d+' jueves 31</b> por Uber Moto a coordinar o retiralo en el local<em> · Si no, sale el sábado 2 · Correo: '+FAC+'</em></span><span class="sx-eta-m"><b>'+c.fa.d+':</b> Uber Moto o retiro en el local<br><em>Si no, sábado 2 · Correo: del vie 1 al lun 4</em></span></span>'+(c.fa.reloj?CLK:SINCLK)+'</div>';
-      pp.innerHTML=cajaFA(c.fa,c.fa.reloj?'Comprando antes de las 23:59':'Por Uber Moto o retirando en el local');
-      ct.innerHTML=cajaFA(c.fa,c.fa.reloj?'Comprando antes de las 23:59':'Por Uber Moto o retirando en el local');
-    }else if(c.cuenta&&c.esp){
+    if(c.cuenta&&c.esp){
       var hs=c.esp.corte+' hs',tz=c.esp.zona+'<span class="sx-eta-wa">¿No sabés si llegamos a tu zona? <a href="'+WA+'" target="_blank" rel="noopener">Consultanos por WhatsApp</a></span><span class="sx-eta-wa">Por Correo Argentino se despacha mañana</span>';
       bar.innerHTML='<div class="sx-eta-in"><span class="sx-eta-t">'+'<span class="sx-eta-d">Comprá hoy hasta las '+hs+' y te llega <b>mañana '+c.dia+'</b><em> · CABA y algunas zonas de GBA</em></span><span class="sx-eta-m">Comprá hasta las '+hs+' y te llega <b>mañana</b><br><em>CABA y algunas zonas de GBA</em></span></span>'+CLK+'</div>';
       pp.innerHTML=caja('Llega <b>mañana, '+c.dia+'</b>','Comprando hoy hasta las '+hs,tz,1,'CABA y zonas de GBA');
@@ -389,6 +374,23 @@ function place(){
 }
 render();place();
 setInterval(function(){render();place();},1000);
+})();
+
+/* SUNS · Pausa de entregas (mie 30 y jue 31/12/2026): en el calculador de envio de producto y carrito saca las fechas del 30/12 al 1/1 (ej. retiro en el local) y el "te llega al dia siguiente". Desde el 1/1 a las 00:00 no hace nada. */
+(function(){
+function on(){var t=new Date(Date.now()-3*36e5).toISOString().slice(0,10);return t==='2026-12-30'||t==='2026-12-31';}
+if(window.__sxPausa||!on())return;window.__sxPausa=1;
+var RE=/,?\s*te llega al día siguiente de acreditado el pago\s*\(te avisamos el día que sale\)/i;
+function run(){
+  var si=on();
+  [].forEach.call(document.querySelectorAll('[data-component="option.date"]'),function(e){var d=si&&/(^|\D)(3[01]\/12|0?1\/0?1)(\D|$)/.test(e.textContent)?'none':'';if(e.style.display!==d)e.style.display=d;});
+  if(!si)return;
+  [].forEach.call(document.querySelectorAll('.nube-text'),function(p){[].forEach.call(p.childNodes,function(n){if(n.nodeType===3&&RE.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(RE,'. Te avisamos el día que sale');});});
+}
+var q=0;run();
+var mo=new MutationObserver(function(){if(q)return;q=1;requestAnimationFrame(function(){q=0;run();});});
+mo.observe(document.body,{childList:true,subtree:true});
+var iv=setInterval(function(){run();if(!on()){clearInterval(iv);mo.disconnect();}},1000);
 })();
 
 /* SUNS · Home "New in": productos fijados primero (Baggy Jean Joao), siempre con cartel NEW. Para fijar otro, sumar el comienzo de su link a PIN */

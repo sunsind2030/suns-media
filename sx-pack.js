@@ -281,6 +281,7 @@ var ZONA='CABA y GBA',ZCORTA='CABA/GBA';
 /* Dias especiales: clave = dia de la compra (AAAA-MM-DD). corte = hora hasta la que se promete para mañana (despues de esa hora no se muestra nada); zona = texto de zonas */
 var ESP={'2026-12-23':{corte:21,zona:'<b>CABA</b> y algunas zonas de <b>GBA</b>: 3 de Febrero, San Martín, Morón y Hurlingham, entre otras.'}};
 /* Fin de año: compras del 30 y 31/12. El jueves 31 solo Uber Moto a coordinar o retiro en el local; Correo se despacha entre el viernes 1 y el lunes 4. Se apaga solo el 1/1 a las 00:00. */
+var SINCLK='<span class="sx-eta-c" style="display:none"></span>'; /* marca vacia: en la tienda hay un CSS que oculta el cartel si no tiene reloj */
 var FA={'2026-12-30':{d:'mañana',reloj:1},'2026-12-31':{d:'hoy',reloj:0}},FAC='entre el viernes 1 y el lunes 4';
 var WA='https://wa.me/5491139465267?text='+encodeURIComponent('Hola! Quiero saber si comprando hoy me llega mañana 24. Mi zona es: ');
 var DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
@@ -340,14 +341,14 @@ var pp=document.createElement('div');pp.className='sx-eta-pp';
 var ct=document.createElement('div');ct.className='sx-eta-pp sx-eta-cart';
 var lastKey='';
 function caja(t1,t2,t3,reloj,z){return '<p class="sx-eta-k"><span class="sx-eta-dot"></span>Envío en moto · '+(z||ZONA)+'</p><div class="sx-eta-row"><div class="sx-eta-pt"><p class="sx-eta-p1">'+t1+'</p><p class="sx-eta-p2">'+t2+'</p></div>'+(reloj?CLK:'')+'</div><p class="sx-eta-ft">'+t3+'</p>';}
-function cajaFA(f,sub){var D=f.d.charAt(0).toUpperCase()+f.d.slice(1);return '<p class="sx-eta-k"><span class="sx-eta-dot"></span>Entregas de fin de año</p><div class="sx-eta-row"><div class="sx-eta-pt"><p class="sx-eta-p1">Recibilo <b>'+f.d+', jueves 31</b></p><p class="sx-eta-p2">'+sub+'</p></div>'+(f.reloj?CLK:'')+'</div><ul class="sx-eta-l"><li><b>Uber Moto</b><span>A coordinar · '+ZONA+'</span></li><li><b>Retiro en el local</b><span>'+D+', jueves 31</span></li><li><b>Correo Argentino</b><span>Sale '+FAC+'</span></li></ul>';}
+function cajaFA(f,sub){var D=f.d.charAt(0).toUpperCase()+f.d.slice(1);return '<p class="sx-eta-k"><span class="sx-eta-dot"></span>Entregas de fin de año</p><div class="sx-eta-row"><div class="sx-eta-pt"><p class="sx-eta-p1">Recibilo <b>'+f.d+', jueves 31</b></p><p class="sx-eta-p2">'+sub+'</p></div>'+(f.reloj?CLK:SINCLK)+'</div><ul class="sx-eta-l"><li><b>Uber Moto</b><span>A coordinar · '+ZONA+'</span></li><li><b>Retiro en el local</b><span>'+D+', jueves 31</span></li><li><b>Correo Argentino</b><span>Sale '+FAC+'</span></li></ul>';}
 function render(){
   var c=calc(),ver=!!(c.cuenta||c.fa),key=c.cuenta+'|'+c.hoy+'|'+(c.esp?1:0);
   if(key!==lastKey){
     lastKey=key;
     bar.classList.toggle('sx-eta-fa',!!c.fa);
     if(c.fa){
-      bar.innerHTML='<div class="sx-eta-in"><span class="sx-eta-t">'+'<span class="sx-eta-d">Recibilo <b>'+c.fa.d+' jueves 31</b> por Uber Moto a coordinar o retiralo en el local<em> · Correo: sale '+FAC+'</em></span><span class="sx-eta-m"><b>'+c.fa.d+':</b> Uber Moto o retiro en el local<br><em>Correo: sale '+FAC+'</em></span></span>'+(c.fa.reloj?CLK:'')+'</div>';
+      bar.innerHTML='<div class="sx-eta-in"><span class="sx-eta-t">'+'<span class="sx-eta-d">Recibilo <b>'+c.fa.d+' jueves 31</b> por Uber Moto a coordinar o retiralo en el local<em> · Correo: sale '+FAC+'</em></span><span class="sx-eta-m"><b>'+c.fa.d+':</b> Uber Moto o retiro en el local<br><em>Correo: sale '+FAC+'</em></span></span>'+(c.fa.reloj?CLK:SINCLK)+'</div>';
       pp.innerHTML=cajaFA(c.fa,c.fa.reloj?'Comprando antes de las 23:59':'Por Uber Moto o retirando en el local');
       ct.innerHTML=cajaFA(c.fa,c.fa.reloj?'Comprando antes de las 23:59':'Por Uber Moto o retirando en el local');
     }else if(c.cuenta&&c.esp){
